@@ -1,3 +1,4 @@
+#![windows_subsystem = "windows"]
 //! DuckChess desktop GUI (egui) — port giao diện PySide6 bản gốc.
 //!
 //! 3 tab: Theo dõi trực tiếp (chụp màn hình + nhận diện + reconcile + gợi ý nước),
@@ -893,7 +894,6 @@ impl DuckApp {
 
     fn ui_live(&mut self, ui: &mut egui::Ui) {
         ui.horizontal_wrapped(|ui| {
-            let _ = ui.selectable_label(true, "Theo dõi trực tiếp");
             if ui.button(if self.capturing { "■ Dừng" } else { "▶ Bắt đầu theo dõi" }).clicked() {
                 if self.capturing {
                     self.stop_capture();
@@ -971,10 +971,12 @@ impl DuckApp {
             );
         });
         ui.separator();
+        // Tính cỡ bàn từ vùng còn trống của panel dọc bên ngoài (available_height
+        // bên trong hàng ngang thường bị thu hẹp theo hàng đầu tiên).
+        let avail0 = ui.available_size();
+        let side_len = (avail0.x - 380.0).min(avail0.y - 120.0).clamp(300.0, 1200.0);
         ui.horizontal(|ui| {
             // Eval bar + board + side panel
-            let avail = ui.available_size();
-            let side_len = (avail.y.max(240.0)).min(avail.x - 330.0).max(240.0);
             paint_eval_bar_elec(self, ui, side_len);
             let clicked = {
                 let sel = self.selected_live;
@@ -1062,9 +1064,9 @@ impl DuckApp {
         });
         ui.label(&self.img_status);
         ui.separator();
+        let avail0 = ui.available_size();
+        let side_len = (avail0.x - 380.0).min(avail0.y - 120.0).clamp(300.0, 1200.0);
         ui.horizontal(|ui| {
-            let avail = ui.available_size();
-            let side_len = (avail.y.max(240.0)).min(avail.x - 330.0).max(240.0);
             let clicked = {
                 let sel = self.img_selected;
                 let targets = sel.map(|s| legal_targets(self.img_game.board(), s)).unwrap_or_default();
@@ -1299,9 +1301,9 @@ impl DuckApp {
 }
 
 fn paint_eval_bar_elec(app: &DuckApp, ui: &mut egui::Ui, height: f32) {
-    let _ = app;
     // Dùng lại widget thanh đánh giá đơn giản (phần đánh giá nằm ở panel phải).
-    let (rect, _resp) = ui.allocate_exact_size(Vec2::new(20.0, height), Sense::hover());
+    ui.add_space(8.0);
+    let (rect, _resp) = ui.allocate_exact_size(Vec2::new(22.0, height), Sense::hover());
     let painter = ui.painter().clone();
     painter.rect_filled(rect, 2.0, Color32::from_rgb(35, 35, 40));
     let frac = app
@@ -1364,6 +1366,8 @@ fn load_fonts(ctx: &egui::Context) {
 
 impl eframe::App for DuckApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        // Ghi đè theme hệ thống (eframe có thể áp theme sáng của Windows sau khi tạo app).
+        ctx.set_visuals(egui::Visuals::dark());
         self.poll_analysis();
         self.poll_update();
         if self.capturing {
@@ -1399,7 +1403,7 @@ impl eframe::App for DuckApp {
 
         egui::TopBottomPanel::top("header").show(ctx, |ui| {
             ui.horizontal_wrapped(|ui| {
-                ui.heading("🦆 DuckChess");
+                ui.heading("DuckChess");
                 ui.label(format!("v{}", duckchess::VERSION));
                 ui.label(format!("Engine: {}", self.engine_name));
                 if ui.selectable_label(self.tab == Tab::Live, "Theo dõi trực tiếp").clicked() {
