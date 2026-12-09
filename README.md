@@ -14,7 +14,9 @@ một binary duy nhất cho Windows, không cần Python runtime, làm việc of
 - **Học & Chiến thuật**: 46 bài tập chiến thuật kèm giải thích tiếng Việt từng nước, gợi ý, xem nước đúng.
 - **Engine**: Stockfish qua UCI nếu tìm thấy (mặc định thư mục `tools/stockfish/` cạnh exe,
   biến môi trường `STOCKFISH_EXECUTABLE`, hoặc PATH), nếu không dùng engine dự phòng
-  negamax alpha-beta + quiescence + piece-square table thuần Rust.
+  negamax alpha-beta + quiescence + piece-square table thuần Rust. Trong panel gợi ý có
+  nút **Tải Stockfish** (tải bản Windows chính thức vào `%LOCALAPPDATA%\DuckChess\stockfish\`
+  và dùng ngay) và nút **Xóa Stockfish đã tải** để gỡ bản đó cho gọn.
 - **Sách khai cuộc**: 25 mục Trắng / 22 mục Đen, chèn nước sách lên đầu gợi ý.
 - **Hiệu chỉnh (calibration)**: học template bộ quân từ ảnh thế cờ đã biết FEN, lưu tại
   `%LOCALAPPDATA%\DuckChess\calibration.json`.

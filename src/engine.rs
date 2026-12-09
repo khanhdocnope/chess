@@ -3,16 +3,93 @@
 //! Giữ nguyên các hằng/ngưỡng phân loại nước hay "!!" (brilliant/sacrifice) của bản Python.
 
 use crate::builtin_engine;
-use crate::config::Settings;
+use crate::config::{app_data_dir, Settings};
 use crate::game::{fen_of, move_from_uci, parse_fen, san_of, uci_of};
 use serde::Serialize;
 use shakmaty::{Chess, Color, Move, Position, Role, Square};
 use std::collections::{HashMap, HashSet};
 use std::io::{BufRead, BufReader, Write};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
 use std::sync::Mutex;
-use std::time::Instant;
+use std::time::{Duration, Instant};
+
+/// Bản zip Stockfish Windows chính thức (trang phát hành của dự án Stockfish).
+pub const STOCKFISH_DOWNLOAD_URL: &str =
+    "https://github.com/official-stockfish/Stockfish/releases/download/sf_16.1/stockfish-windows-x86-64.zip";
+
+const STOCKFISH_MAX_ZIP_BYTES: u64 = 200 * 1024 * 1024;
+
+/// Thư mục app quản lý bản Stockfish tự tải: `%LOCALAPPDATA%\DuckChess\stockfish`.
+pub fn managed_stockfish_dir() -> PathBuf {
+    app_data_dir().join("stockfish")
+}
+
+/// Đường dẫn file Stockfish do app tự tải (nếu đã tải).
+pub fn managed_stockfish_path() -> PathBuf {
+    let name = if cfg!(windows) { "stockfish.exe" } else { "stockfish" };
+    managed_stockfish_dir().join(name)
+}
+
+/// Tải Stockfish từ trang phát hành chính thức, giải nén đúng file exe vào
+/// thư mục quản lý và trả về đường dẫn. Hàm blocking — gọi trên thread riêng.
+pub fn download_stockfish() -> Result<PathBuf, String> {
+    use std::io::Read;
+
+    let dir = managed_stockfish_dir();
+    std::fs::create_dir_all(&dir).map_err(|e| format!("Không tạo được thư mục {}: {e}", dir.display()))?;
+
+    let agent = ureq::Agent::config_builder()
+        .timeout_global(Some(Duration::from_secs(600)))
+        .user_agent(&format!("duckchess/{}", crate::VERSION))
+        .build()
+        .new_agent();
+    let resp = agent
+        .get(STOCKFISH_DOWNLOAD_URL)
+        .call()
+        .map_err(|_| "Không kết nối được tới trang tải Stockfish. Kiểm tra mạng rồi thử lại.".to_string())?;
+    let mut bytes: Vec<u8> = Vec::new();
+    let mut limited = resp.into_body().into_reader().take(STOCKFISH_MAX_ZIP_BYTES + 1);
+    limited
+        .read_to_end(&mut bytes)
+        .map_err(|_| "Đọc dữ liệu Stockfish thất bại.".to_string())?;
+    if bytes.len() as u64 > STOCKFISH_MAX_ZIP_BYTES {
+        return Err("File Stockfish vượt quá kích thước cho phép.".to_string());
+    }
+
+    let mut archive = zip::ZipArchive::new(std::io::Cursor::new(bytes))
+        .map_err(|e| format!("Mở file zip Stockfish thất bại: {e}"))?;
+    for i in 0..archive.len() {
+        let mut entry = archive.by_index(i).map_err(|e| format!("Đọc file trong zip thất bại: {e}"))?;
+        if entry.is_dir() {
+            continue;
+        }
+        let raw_name = entry.name().to_string();
+        let file_name = Path::new(&raw_name)
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or("")
+            .to_lowercase();
+        if file_name.starts_with("stockfish") && file_name.ends_with(".exe") {
+            let dest = managed_stockfish_path();
+            let mut out = std::fs::File::create(&dest)
+                .map_err(|e| format!("Không ghi được {}: {e}", dest.display()))?;
+            std::io::copy(&mut entry, &mut out).map_err(|e| format!("Giải nén Stockfish thất bại: {e}"))?;
+            return Ok(dest);
+        }
+    }
+    Err("File zip Stockfish không chứa stockfish.exe.".to_string())
+}
+
+/// Xóa bản Stockfish app đã tự tải (chỉ thư mục quản lý, không đụng Stockfish hệ thống).
+pub fn delete_managed_stockfish() -> Result<(), String> {
+    let dir = managed_stockfish_dir();
+    if dir.is_dir() {
+        std::fs::remove_dir_all(&dir)
+            .map_err(|e| format!("Không xóa được thư mục {}: {e}", dir.display()))?;
+    }
+    Ok(())
+}
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct Evaluation {

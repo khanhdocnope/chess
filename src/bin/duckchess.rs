@@ -7,7 +7,10 @@
 
 use duckchess::capture::{self, MonitorInfo, ScreenRegion};
 use duckchess::config::{calibration_path, Settings};
-use duckchess::engine::{AnalysisResult, Engine, Evaluation};
+use duckchess::engine::{
+    delete_managed_stockfish, download_stockfish, managed_stockfish_path, AnalysisResult, Engine,
+    Evaluation,
+};
 use duckchess::game::{
     fen_of, move_from_uci, move_squares, parse_fen, piece_char_at, sq_index, sq_name,
     square_from_index, GameState, STARTING_FEN,
@@ -359,6 +362,10 @@ struct DuckApp {
     engine_tx: mpsc::Sender<AnalysisRequestMsg>,
     engine_rx: mpsc::Receiver<AnalysisReply>,
     engine_name: String,
+    using_stockfish: bool,
+    stockfish_dl_rx: Option<mpsc::Receiver<Result<PathBuf, String>>>,
+    stockfish_status: String,
+    stockfish_delete_armed: bool,
     movetime_ms: u32,
     multipv: u32,
     elo_idx: usize,
@@ -388,6 +395,38 @@ enum AnalysisTarget {
     Image,
 }
 
+fn engine_display_name(engine: &Engine) -> String {
+    format!(
+        "{} {}",
+        engine.backend_name(),
+        engine
+            .stockfish_path
+            .as_ref()
+            .map(|p| p.display().to_string())
+            .unwrap_or_default()
+    )
+    .trim()
+    .to_string()
+}
+
+/// Khởi động thread worker sở hữu Engine; kênh cũ bị đóng khi sender bị thay thế.
+fn spawn_engine_worker(engine: Engine) -> (mpsc::Sender<AnalysisRequestMsg>, mpsc::Receiver<AnalysisReply>) {
+    let (req_tx, req_rx) = mpsc::channel::<AnalysisRequestMsg>();
+    let (rep_tx, rep_rx) = mpsc::channel::<AnalysisReply>();
+    std::thread::spawn(move || {
+        while let Ok(req) = req_rx.recv() {
+            let reply = match engine.analyze(&req.fen, req.movetime_ms, req.multipv, req.elo) {
+                Ok(r) => AnalysisReply::Ok(Box::new(r)),
+                Err(e) => AnalysisReply::Err(e),
+            };
+            if rep_tx.send(reply).is_err() {
+                break;
+            }
+        }
+    });
+    (req_tx, rep_rx)
+}
+
 impl DuckApp {
     fn new(cc: &eframe::CreationContext<'_>) -> Self {
         cc.egui_ctx.set_visuals(egui::Visuals::dark());
@@ -406,31 +445,9 @@ impl DuckApp {
 
         // Engine worker thread (sở hữu Engine).
         let engine = Engine::new(&settings, None);
-        let engine_name = format!(
-            "{} {}",
-            engine.backend_name(),
-            engine
-                .stockfish_path
-                .as_ref()
-                .map(|p| p.display().to_string())
-                .unwrap_or_default()
-        )
-        .trim()
-        .to_string();
-        let (req_tx, req_rx) = mpsc::channel::<AnalysisRequestMsg>();
-        let (rep_tx, rep_rx) = mpsc::channel::<AnalysisReply>();
-        std::thread::spawn(move || {
-            let mut rx = req_rx;
-            while let Ok(req) = rx.recv() {
-                let reply = match engine.analyze(&req.fen, req.movetime_ms, req.multipv, req.elo) {
-                    Ok(r) => AnalysisReply::Ok(Box::new(r)),
-                    Err(e) => AnalysisReply::Err(e),
-                };
-                if rep_tx.send(reply).is_err() {
-                    break;
-                }
-            }
-        });
+        let using_stockfish = engine.using_stockfish();
+        let engine_name = engine_display_name(&engine);
+        let (req_tx, rep_rx) = spawn_engine_worker(engine);
 
         // Updater thread.
         let update_rx = if settings.update_check_enabled {
@@ -483,6 +500,10 @@ impl DuckApp {
             engine_tx: req_tx,
             engine_rx: rep_rx,
             engine_name,
+            using_stockfish,
+            stockfish_dl_rx: None,
+            stockfish_status: String::new(),
+            stockfish_delete_armed: false,
             movetime_ms: movetime,
             multipv,
             elo_idx: 3,
@@ -554,6 +575,58 @@ impl DuckApp {
                 match res {
                     Ok(Some(info)) => self.update_info = Some(info),
                     _ => {}
+                }
+            }
+        }
+    }
+
+    /// Thay engine worker bằng một bản mới (Stockfish vừa tải / vừa xóa).
+    fn restart_engine(&mut self, explicit: Option<PathBuf>) {
+        let engine = Engine::new(&self.settings, explicit);
+        self.using_stockfish = engine.using_stockfish();
+        self.engine_name = engine_display_name(&engine);
+        let (tx, rx) = spawn_engine_worker(engine);
+        self.engine_tx = tx;
+        self.engine_rx = rx;
+        self.analysis_pending = false;
+        self.analysis = None;
+        self.analysis_error.clear();
+    }
+
+    fn start_stockfish_download(&mut self) {
+        if self.stockfish_dl_rx.is_some() {
+            return;
+        }
+        self.stockfish_delete_armed = false;
+        self.stockfish_status = "Đang tải Stockfish (vài chục MB), giữ nguyên cửa sổ…".to_string();
+        let (tx, rx) = mpsc::channel();
+        std::thread::spawn(move || {
+            let _ = tx.send(download_stockfish());
+        });
+        self.stockfish_dl_rx = Some(rx);
+    }
+
+    fn poll_stockfish_download(&mut self) {
+        if let Some(rx) = self.stockfish_dl_rx.take() {
+            match rx.try_recv() {
+                Ok(Ok(path)) => {
+                    self.stockfish_status = format!("Đã tải Stockfish: {}", path.display());
+                    self.restart_engine(Some(path));
+                    let target = self.analysis_target;
+                    let fen_now = match target {
+                        AnalysisTarget::Live => self.game.snapshot().fen,
+                        AnalysisTarget::Image => self.img_game.snapshot().fen,
+                    };
+                    self.trigger_analysis(target, &fen_now);
+                }
+                Ok(Err(e)) => {
+                    self.stockfish_status = format!("Tải Stockfish thất bại: {e}");
+                }
+                Err(mpsc::TryRecvError::Empty) => {
+                    self.stockfish_dl_rx = Some(rx);
+                }
+                Err(mpsc::TryRecvError::Disconnected) => {
+                    self.stockfish_status = "Luồng tải Stockfish bị ngắt.".to_string();
                 }
             }
         }
@@ -1176,6 +1249,43 @@ impl DuckApp {
     fn ui_analysis_panel(&mut self, ui: &mut egui::Ui) {
         ui.vertical(|ui| {
             ui.heading("Gợi ý của máy");
+            ui.label(format!("Engine: {}", self.engine_name));
+            ui.horizontal_wrapped(|ui| {
+                if !self.using_stockfish {
+                    if self.stockfish_dl_rx.is_some() {
+                        ui.label("Đang tải Stockfish…");
+                    } else if ui.button("Tải Stockfish").clicked() {
+                        self.start_stockfish_download();
+                    }
+                }
+                if managed_stockfish_path().is_file() {
+                    let label = if self.stockfish_delete_armed {
+                        "Chắc chắn xóa? Bấm lại để xóa"
+                    } else {
+                        "Xóa Stockfish đã tải"
+                    };
+                    if ui.button(label).clicked() {
+                        if self.stockfish_delete_armed {
+                            self.stockfish_delete_armed = false;
+                            match delete_managed_stockfish() {
+                                Ok(()) => {
+                                    self.stockfish_status =
+                                        "Đã xóa Stockfish đã tải. Đang dùng engine dự phòng (hoặc Stockfish hệ thống nếu có).".to_string();
+                                    self.restart_engine(None);
+                                }
+                                Err(e) => {
+                                    self.stockfish_status = format!("Xóa Stockfish thất bại: {e}");
+                                }
+                            }
+                        } else {
+                            self.stockfish_delete_armed = true;
+                        }
+                    }
+                }
+            });
+            if !self.stockfish_status.is_empty() {
+                ui.label(&self.stockfish_status);
+            }
             if self.analysis_pending {
                 ui.label("Đang phân tích…");
             }
@@ -1370,6 +1480,10 @@ impl eframe::App for DuckApp {
         ctx.set_visuals(egui::Visuals::dark());
         self.poll_analysis();
         self.poll_update();
+        self.poll_stockfish_download();
+        if self.stockfish_dl_rx.is_some() {
+            ctx.request_repaint_after(Duration::from_millis(200));
+        }
         if self.capturing {
             self.drain_capture();
             ctx.request_repaint_after(Duration::from_millis(120));

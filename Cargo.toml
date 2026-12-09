@@ -24,6 +24,7 @@ arboard = { version = "3", features = ["image-data"] }
 # Web API server (binary duckchess-server) — port FastAPI bản gốc
 axum = { version = "0.8", features = ["ws", "json"] }
 tokio = { version = "1", features = ["full"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
 
 [profile.release]
 opt-level = 3

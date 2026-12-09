@@ -144,6 +144,7 @@ impl Settings {
     }
 
     /// Tìm Stockfish: `CHESSAI_STOCKFISH_PATH` → `STOCKFISH_EXECUTABLE` →
+    /// bản app tự tải trong `%LOCALAPPDATA%\DuckChess\stockfish` →
     /// thư mục `tools/stockfish` quanh exe/cwd (đệ quy nông) → PATH.
     pub fn resolve_stockfish(&self) -> Option<PathBuf> {
         let mut candidates: Vec<PathBuf> = Vec::new();
@@ -158,6 +159,7 @@ impl Settings {
             }
         }
         let mut roots: Vec<PathBuf> = vec![PathBuf::from(".")];
+        collect_stockfish(&app_data_dir().join("stockfish"), 3, &mut candidates);
         if let Ok(exe) = std::env::current_exe() {
             if let Some(dir) = exe.parent() {
                 roots.push(dir.to_path_buf());
