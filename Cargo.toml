@@ -1,0 +1,30 @@
+[package]
+name = "duckchess"
+version = "1.2.1"
+edition = "2021"
+description = "DuckChess — trợ lý phân tích cờ vua thời gian thực (Rust): nhận diện bàn cờ từ màn hình/ảnh, Stockfish UCI + engine dự phòng, 100% offline"
+license = "MIT"
+readme = "README.md"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+image = { version = "0.25", features = ["png", "jpeg"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+shakmaty = "0.27"
+uuid = { version = "1", features = ["v4"] }
+ureq = { version = "3", features = ["json"] }
+
+# GUI desktop (binary mặc định)
+eframe = "0.32"
+xcap = "0.0.14"
+arboard = { version = "3", features = ["image-data"] }
+
+# Web API server (binary duckchess-server) — port FastAPI bản gốc
+axum = { version = "0.8", features = ["ws", "json"] }
+tokio = { version = "1", features = ["full"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"

@@ -1,0 +1,747 @@
+{
+ "categories": [
+  "Tất cả chủ đề",
+  "Đòn đôi (Fork)",
+  "Ghim quân (Pin)",
+  "Xiên quân (Skewer)",
+  "Chiếu mở (Discovered)",
+  "Đánh lạc hướng (Deflection)",
+  "Chiếu hết kinh điển (Mate)",
+  "Hy sinh phá thành (Sacrifice)",
+  "Tàn cuộc chiến thuật (Endgame)"
+ ],
+ "puzzles": [
+  {
+   "id": "lichess_yHzk0",
+   "title": "Đòn đôi #1 · Elo 966 (Lichess)",
+   "category": "Đòn đôi (Fork)",
+   "difficulty": "Cơ bản",
+   "fen": "4r2r/1pp3k1/p5q1/3PppN1/3n4/3P2Q1/PPB3PP/R4RK1 b - - 2 25",
+   "orientation": "black",
+   "solution": [
+    "d4e2",
+    "g1f2",
+    "e2g3"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô d4!",
+   "explanation": "Chuỗi chuẩn (Đòn đôi): Ne2+ Kf2 Nxg3 (Nguồn Lichess #yHzk0)."
+  },
+  {
+   "id": "lichess_urDw1",
+   "title": "Đòn đôi #2 · Elo 869 (Lichess)",
+   "category": "Đòn đôi (Fork)",
+   "difficulty": "Cơ bản",
+   "fen": "1r4k1/p4pp1/4p1p1/P3P3/4Bn2/RP5P/3r1PP1/2R3K1 b - - 4 31",
+   "orientation": "black",
+   "solution": [
+    "f4e2",
+    "g1h2",
+    "e2c1"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô f4!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Đòn đôi): Ne2+ Kh2 Nxc1 (Nguồn Lichess #urDw1)."
+  },
+  {
+   "id": "lichess_MZnCt",
+   "title": "Đòn đôi #3 · Elo 879 (Lichess)",
+   "category": "Đòn đôi (Fork)",
+   "difficulty": "Cơ bản",
+   "fen": "r1b2r1k/1ppnq1p1/1b1p3p/pP2p3/P1Q1P2N/B1PP2p1/5P1P/RN3RK1 w - - 0 18",
+   "orientation": "white",
+   "solution": [
+    "h4g6",
+    "h8h7",
+    "g6e7"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô h4!",
+   "explanation": "Chuỗi chuẩn (Đòn đôi): Ng6+ Kh7 Nxe7 (Nguồn Lichess #MZnCt)."
+  },
+  {
+   "id": "lichess_dzLRN",
+   "title": "Đòn đôi #4 · Elo 1563 (Lichess)",
+   "category": "Đòn đôi (Fork)",
+   "difficulty": "Trung bình",
+   "fen": "8/kp2Q2p/pn6/2N5/8/PKN2q2/2P5/8 b - - 5 34",
+   "orientation": "black",
+   "solution": [
+    "f3c3",
+    "b3c3",
+    "b6d5",
+    "c3d3",
+    "d5e7"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô f3!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Đòn đôi, Hy sinh): Qxc3+ Kxc3 Nd5+ Kd3 Nxe7 (Nguồn Lichess #dzLRN)."
+  },
+  {
+   "id": "lichess_lET90",
+   "title": "Đòn đôi #5 · Elo 1559 (Lichess)",
+   "category": "Đòn đôi (Fork)",
+   "difficulty": "Trung bình",
+   "fen": "r2qr1k1/2p1bp1p/p1b3p1/n3R2n/1p1P4/4QN1P/PPB2PP1/RNB3K1 b - - 4 20",
+   "orientation": "black",
+   "solution": [
+    "a5c4",
+    "e3d3",
+    "c4e5"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô a5!",
+   "explanation": "Chuỗi chuẩn (Đòn đôi): Nc4 Qd3 Nxe5 (Nguồn Lichess #lET90)."
+  },
+  {
+   "id": "lichess_GvjQx",
+   "title": "Đòn đôi #6 · Elo 1354 (Lichess)",
+   "category": "Đòn đôi (Fork)",
+   "difficulty": "Trung bình",
+   "fen": "1R4Q1/4k3/2p2p2/3p1np1/6K1/8/7r/8 b - - 2 49",
+   "orientation": "black",
+   "solution": [
+    "f5h6",
+    "g4g3",
+    "h6g8"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô f5!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Đòn đôi): Nh6+ Kg3 Nxg8 (Nguồn Lichess #GvjQx)."
+  },
+  {
+   "id": "lichess_qoQH9",
+   "title": "Ghim quân #1 · Elo 980 (Lichess)",
+   "category": "Ghim quân (Pin)",
+   "difficulty": "Cơ bản",
+   "fen": "r2q1k2/5pp1/6p1/p2P3r/1pPN4/5Qn1/PP4PP/R5K1 w - - 0 24",
+   "orientation": "white",
+   "solution": [
+    "d4e6",
+    "f8g8",
+    "e6d8"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô d4!",
+   "explanation": "Chuỗi chuẩn (Ghim quân): Ne6+ Kg8 Nxd8 (Nguồn Lichess #qoQH9)."
+  },
+  {
+   "id": "lichess_qBnlU",
+   "title": "Ghim quân #2 · Elo 989 (Lichess)",
+   "category": "Ghim quân (Pin)",
+   "difficulty": "Cơ bản",
+   "fen": "r3k2r/ppp2ppp/2n5/4q3/8/1P3B2/P1PPQ1PP/R1B2K2 w kq - 5 16",
+   "orientation": "white",
+   "solution": [
+    "f3c6",
+    "b7c6",
+    "e2e5"
+   ],
+   "hint": "Chú ý nước đi của Tượng ở ô f3!",
+   "explanation": "Chuỗi chuẩn (Ghim quân): Bxc6+ bxc6 Qxe5+ (Nguồn Lichess #qBnlU)."
+  },
+  {
+   "id": "lichess_i1Z9c",
+   "title": "Ghim quân #3 · Elo 688 (Lichess)",
+   "category": "Ghim quân (Pin)",
+   "difficulty": "Cơ bản",
+   "fen": "8/5p2/4p3/1p1pPpkP/1P1P1Nn1/r1P3P1/2R3K1/8 b - - 12 55",
+   "orientation": "black",
+   "solution": [
+    "g4e3",
+    "g2f3",
+    "e3c2"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô g4!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Đòn đôi, Ghim quân): Ne3+ Kf3 Nxc2 (Nguồn Lichess #i1Z9c)."
+  },
+  {
+   "id": "lichess_QDk8B",
+   "title": "Ghim quân #4 · Elo 1338 (Lichess)",
+   "category": "Ghim quân (Pin)",
+   "difficulty": "Trung bình",
+   "fen": "r6r/1ppk4/3pq2b/p3n2Q/1nP1N3/8/PP3PPP/1K1R1B1R w - - 0 24",
+   "orientation": "white",
+   "solution": [
+    "e4c5",
+    "d7e7",
+    "c5e6"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô e4!",
+   "explanation": "Chuỗi chuẩn (Ghim quân): Nc5+ Ke7 Nxe6 (Nguồn Lichess #QDk8B)."
+  },
+  {
+   "id": "lichess_W1cby",
+   "title": "Ghim quân #5 · Elo 1411 (Lichess)",
+   "category": "Ghim quân (Pin)",
+   "difficulty": "Trung bình",
+   "fen": "3r2r1/1pk5/p3p3/2P2p1p/1PPN3n/6P1/P4P2/R2R2K1 b - - 1 25",
+   "orientation": "black",
+   "solution": [
+    "d8d4",
+    "d1d4",
+    "h4f3",
+    "g1g2",
+    "f3d4"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô d8!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Đòn đôi, Hy sinh): Rxd4 Rxd4 Nf3+ Kg2 Nxd4 (Nguồn Lichess #W1cby)."
+  },
+  {
+   "id": "lichess_3T2CY",
+   "title": "Ghim quân #6 · Elo 1353 (Lichess)",
+   "category": "Ghim quân (Pin)",
+   "difficulty": "Trung bình",
+   "fen": "8/7p/1Pk3p1/2P2P2/3B3K/7P/r7/8 b - - 0 45",
+   "orientation": "black",
+   "solution": [
+    "a2a4",
+    "h4g5",
+    "a4d4"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô a2!",
+   "explanation": "Chuỗi chuẩn (Ghim quân, Tàn cuộc): Ra4 Kg5 Rxd4 (Nguồn Lichess #3T2CY)."
+  },
+  {
+   "id": "lichess_GIkK2",
+   "title": "Xiên quân #1 · Elo 996 (Lichess)",
+   "category": "Xiên quân (Skewer)",
+   "difficulty": "Cơ bản",
+   "fen": "k7/1p6/p7/Q7/3P1P1K/4PbP1/1Pr5/8 b - - 6 44",
+   "orientation": "black",
+   "solution": [
+    "c2h2",
+    "h4g5",
+    "h2h5",
+    "g5g6",
+    "h5a5"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô c2!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Xiên quân): Rh2+ Kg5 Rh5+ Kg6 Rxa5 (Nguồn Lichess #GIkK2)."
+  },
+  {
+   "id": "lichess_cLpd9",
+   "title": "Xiên quân #2 · Elo 862 (Lichess)",
+   "category": "Xiên quân (Skewer)",
+   "difficulty": "Cơ bản",
+   "fen": "8/P5R1/4p3/r3k2p/8/6P1/1K6/8 w - - 0 47",
+   "orientation": "white",
+   "solution": [
+    "g7g5",
+    "e5e4",
+    "g5a5"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô g7!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Xiên quân): Rg5+ Ke4 Rxa5 (Nguồn Lichess #cLpd9)."
+  },
+  {
+   "id": "lichess_3ZZNP",
+   "title": "Xiên quân #3 · Elo 991 (Lichess)",
+   "category": "Xiên quân (Skewer)",
+   "difficulty": "Cơ bản",
+   "fen": "8/ppr2k2/7R/6p1/6P1/4p3/PP5P/1K6 w - - 0 33",
+   "orientation": "white",
+   "solution": [
+    "h6h7",
+    "f7f6",
+    "h7c7",
+    "e3e2",
+    "c7c1"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô h6!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Xiên quân): Rh7+ Kf6 Rxc7 e2 Rc1 (Nguồn Lichess #3ZZNP)."
+  },
+  {
+   "id": "lichess_ZAfSX",
+   "title": "Xiên quân #4 · Elo 1655 (Lichess)",
+   "category": "Xiên quân (Skewer)",
+   "difficulty": "Trung bình",
+   "fen": "1R6/6kp/6p1/ppB5/4P1P1/P1Pr3q/1P2Q3/6K1 b - - 0 32",
+   "orientation": "black",
+   "solution": [
+    "d3g3",
+    "g1f2",
+    "g3g2",
+    "f2e1",
+    "g2e2"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô d3!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Xiên quân): Rg3+ Kf2 Rg2+ Ke1 Rxe2+ (Nguồn Lichess #ZAfSX)."
+  },
+  {
+   "id": "lichess_2vmlX",
+   "title": "Xiên quân #5 · Elo 1638 (Lichess)",
+   "category": "Xiên quân (Skewer)",
+   "difficulty": "Trung bình",
+   "fen": "4r1k1/2p2ppp/pp6/2bP3q/2BN1Pb1/3Q2P1/PPP4R/2K3B1 b - - 0 22",
+   "orientation": "black",
+   "solution": [
+    "e8e1",
+    "c1d2",
+    "e1d1",
+    "d2c3",
+    "d1d3"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô e8!",
+   "explanation": "Chuỗi chuẩn (Xiên quân, Đòn đôi): Re1+ Kd2 Rd1+ Kc3 Rxd3+ (Nguồn Lichess #2vmlX)."
+  },
+  {
+   "id": "lichess_Lr4kb",
+   "title": "Xiên quân #6 · Elo 1622 (Lichess)",
+   "category": "Xiên quân (Skewer)",
+   "difficulty": "Trung bình",
+   "fen": "2kr3r/1p1qbp2/2pp4/Q3p3/P3P1b1/3PPNp1/1PP1N1K1/5R1R w - - 0 21",
+   "orientation": "white",
+   "solution": [
+    "h1h8",
+    "d8h8",
+    "a5a8",
+    "c8c7",
+    "a8h8"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô h1!",
+   "explanation": "Chuỗi chuẩn (Xiên quân): Rxh8 Rxh8 Qa8+ Kc7 Qxh8 (Nguồn Lichess #Lr4kb)."
+  },
+  {
+   "id": "lichess_rkIH2",
+   "title": "Chiếu mở #1 · Elo 852 (Lichess)",
+   "category": "Chiếu mở (Discovered)",
+   "difficulty": "Cơ bản",
+   "fen": "r5k1/ppp2pp1/3p1n1p/3P1q2/4r3/PBPQ3P/1P3PP1/R3R1K1 b - - 6 19",
+   "orientation": "black",
+   "solution": [
+    "e4e1",
+    "a1e1",
+    "f5d3"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô e4!",
+   "explanation": "Chuỗi chuẩn (Chiếu mở / Tấn công mở): Rxe1+ Rxe1 Qxd3 (Nguồn Lichess #rkIH2)."
+  },
+  {
+   "id": "lichess_MGsC4",
+   "title": "Chiếu mở #2 · Elo 853 (Lichess)",
+   "category": "Chiếu mở (Discovered)",
+   "difficulty": "Cơ bản",
+   "fen": "r6r/pp2kpp1/2q1p2p/2b5/2Q1N3/6P1/PP2PP1P/R2R2K1 b - - 0 18",
+   "orientation": "black",
+   "solution": [
+    "c5f2",
+    "e4f2",
+    "c6c4"
+   ],
+   "hint": "Chú ý nước đi của Tượng ở ô c5!",
+   "explanation": "Chuỗi chuẩn (Chiếu mở / Tấn công mở): Bxf2+ Nxf2 Qxc4 (Nguồn Lichess #MGsC4)."
+  },
+  {
+   "id": "lichess_eF734",
+   "title": "Chiếu mở #3 · Elo 912 (Lichess)",
+   "category": "Chiếu mở (Discovered)",
+   "difficulty": "Cơ bản",
+   "fen": "8/pr6/8/RP3k2/2p5/6K1/1P6/8 w - - 3 48",
+   "orientation": "white",
+   "solution": [
+    "b5b6",
+    "f5e4",
+    "b6a7"
+   ],
+   "hint": "Chú ý nước đi của Tốt ở ô b5!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Chiếu mở / Tấn công mở): b6+ Ke4 bxa7 (Nguồn Lichess #eF734)."
+  },
+  {
+   "id": "lichess_uJBAh",
+   "title": "Chiếu mở #4 · Elo 1294 (Lichess)",
+   "category": "Chiếu mở (Discovered)",
+   "difficulty": "Trung bình",
+   "fen": "5rk1/5pp1/7p/p1Q1bq2/P1P5/1P3P2/6PP/3RR1K1 b - - 0 32",
+   "orientation": "black",
+   "solution": [
+    "e5h2",
+    "g1h2",
+    "f5c5"
+   ],
+   "hint": "Chú ý nước đi của Tượng ở ô e5!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Chiếu mở / Tấn công mở): Bxh2+ Kxh2 Qxc5 (Nguồn Lichess #uJBAh)."
+  },
+  {
+   "id": "lichess_bNhfI",
+   "title": "Chiếu mở #5 · Elo 1527 (Lichess)",
+   "category": "Chiếu mở (Discovered)",
+   "difficulty": "Trung bình",
+   "fen": "5rk1/1p3pp1/p3pb1p/3p4/3P1Q1P/1PP3R1/2PK1P1q/8 w - - 2 23",
+   "orientation": "white",
+   "solution": [
+    "g3g7",
+    "g8g7",
+    "f4h2"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô g3!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Chiếu mở / Tấn công mở): Rxg7+ Kxg7 Qxh2 (Nguồn Lichess #bNhfI)."
+  },
+  {
+   "id": "lichess_57gzp",
+   "title": "Chiếu mở #6 · Elo 1587 (Lichess)",
+   "category": "Chiếu mở (Discovered)",
+   "difficulty": "Trung bình",
+   "fen": "r1b4r/ppp3pp/8/2k1Nn2/2B2B2/8/Pbn2KPP/3R4 w - - 8 27",
+   "orientation": "white",
+   "solution": [
+    "d1d5",
+    "c5b6",
+    "d5b5",
+    "b6a6",
+    "b5b2",
+    "b7b5",
+    "c4b5"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô d1!",
+   "explanation": "Chuỗi chuẩn (Đòn đôi, Chiếu mở / Tấn công mở): Rd5+ Kb6 Rb5+ Ka6 Rxb2+ b5 Bxb5+ (Nguồn Lichess #57gzp)."
+  },
+  {
+   "id": "lichess_Ex2M6",
+   "title": "Đánh lạc hướng #1 · Elo 1394 (Lichess)",
+   "category": "Đánh lạc hướng (Deflection)",
+   "difficulty": "Trung bình",
+   "fen": "2rq3k/p5p1/7p/1p6/8/1B4PR/P4Q1P/7K b - - 0 27",
+   "orientation": "black",
+   "solution": [
+    "c8c1",
+    "h1g2",
+    "d8a8",
+    "f2f3",
+    "c1g1",
+    "g2g1",
+    "a8f3"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô c8!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Đánh lạc hướng): Rc1+ Kg2 Qa8+ Qf3 Rg1+ Kxg1 Qxf3 (Nguồn Lichess #Ex2M6)."
+  },
+  {
+   "id": "lichess_3xFwJ",
+   "title": "Đánh lạc hướng #2 · Elo 1517 (Lichess)",
+   "category": "Đánh lạc hướng (Deflection)",
+   "difficulty": "Trung bình",
+   "fen": "1k6/pN3pp1/K6p/3n4/4P3/1P4P1/7P/8 b - - 0 42",
+   "orientation": "black",
+   "solution": [
+    "d5c7",
+    "a6a5",
+    "b8b7"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô d5!",
+   "explanation": "Chuỗi chuẩn (Đánh lạc hướng, Tàn cuộc): Nc7+ Ka5 Kxb7 (Nguồn Lichess #3xFwJ)."
+  },
+  {
+   "id": "lichess_wo23b",
+   "title": "Đánh lạc hướng #3 · Elo 1348 (Lichess)",
+   "category": "Đánh lạc hướng (Deflection)",
+   "difficulty": "Trung bình",
+   "fen": "6rk/3bq1r1/4p1Rp/p2p1p2/2pP1P2/2P1P1QP/P1B5/6RK w - - 6 29",
+   "orientation": "white",
+   "solution": [
+    "g6h6",
+    "g7h7",
+    "g3g8"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô g6!",
+   "explanation": "Chuỗi chuẩn (Đánh lạc hướng, Chiếu hết trong 2 nước, Chiếu mở / Tấn công mở): Rxh6+ Rh7 Qxg8# (Nguồn Lichess #wo23b)."
+  },
+  {
+   "id": "lichess_5JQdm",
+   "title": "Đánh lạc hướng #4 · Elo 1793 (Lichess)",
+   "category": "Đánh lạc hướng (Deflection)",
+   "difficulty": "Nâng cao",
+   "fen": "8/8/8/p4p2/P7/1P6/3pK3/2kB4 b - - 9 57",
+   "orientation": "black",
+   "solution": [
+    "f5f4",
+    "b3b4",
+    "f4f3",
+    "e2f3",
+    "c1d1"
+   ],
+   "hint": "Chú ý nước đi của Tốt ở ô f5!",
+   "explanation": "Chuỗi chuẩn (Đánh lạc hướng, Tàn cuộc): f4 b4 f3+ Kxf3 Kxd1 (Nguồn Lichess #5JQdm)."
+  },
+  {
+   "id": "lichess_K8cTO",
+   "title": "Đánh lạc hướng #5 · Elo 1649 (Lichess)",
+   "category": "Đánh lạc hướng (Deflection)",
+   "difficulty": "Nâng cao",
+   "fen": "1qr1r3/5pk1/p4p1p/1p2b3/8/2PQ2Pb/1PB2P1P/2R1R1K1 w - - 2 33",
+   "orientation": "white",
+   "solution": [
+    "d3h7",
+    "g7f8",
+    "h7h6",
+    "f8e7",
+    "h6h3"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô d3!",
+   "explanation": "Chuỗi chuẩn (Đánh lạc hướng, Đòn đôi): Qh7+ Kf8 Qxh6+ Ke7 Qxh3 (Nguồn Lichess #K8cTO)."
+  },
+  {
+   "id": "lichess_wSAay",
+   "title": "Chiếu hết kinh điển #1 · Elo 870 (Lichess)",
+   "category": "Chiếu hết kinh điển (Mate)",
+   "difficulty": "Cơ bản",
+   "fen": "r5k1/2Q2ppp/q3p3/3p4/8/8/5RPK/8 w - - 0 33",
+   "orientation": "white",
+   "solution": [
+    "c7f7",
+    "g8h8",
+    "f7f8",
+    "a8f8",
+    "f2f8"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô c7!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Chiếu hết trong 3 nước, Hy sinh): Qxf7+ Kh8 Qf8+ Rxf8 Rxf8# (Nguồn Lichess #wSAay)."
+  },
+  {
+   "id": "lichess_jN1tz",
+   "title": "Chiếu hết kinh điển #2 · Elo 850 (Lichess)",
+   "category": "Chiếu hết kinh điển (Mate)",
+   "difficulty": "Cơ bản",
+   "fen": "3r4/1p2kp1p/p3pb2/q7/8/N1P1B1Q1/P4PPP/3R2K1 b - - 0 20",
+   "orientation": "black",
+   "solution": [
+    "d8d1"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô d8!",
+   "explanation": "Chuỗi chuẩn (Chiếu hết trong 1 nước, Chiếu hết hàng ngang cuối): Rxd1# (Nguồn Lichess #jN1tz)."
+  },
+  {
+   "id": "lichess_XoV3l",
+   "title": "Chiếu hết kinh điển #3 · Elo 910 (Lichess)",
+   "category": "Chiếu hết kinh điển (Mate)",
+   "difficulty": "Cơ bản",
+   "fen": "r5k1/1pQ2ppp/1p1p4/7P/1n6/rP3P2/1P1q2P1/1KR2B1R w - - 2 24",
+   "orientation": "white",
+   "solution": [
+    "c7c8",
+    "a8c8",
+    "c1c8"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô c7!",
+   "explanation": "Chuỗi chuẩn (Chiếu hết trong 2 nước, Hy sinh, Chiếu hết hàng ngang cuối): Qc8+ Rxc8 Rxc8# (Nguồn Lichess #XoV3l)."
+  },
+  {
+   "id": "lichess_tkB4z",
+   "title": "Chiếu hết kinh điển #4 · Elo 1290 (Lichess)",
+   "category": "Chiếu hết kinh điển (Mate)",
+   "difficulty": "Trung bình",
+   "fen": "2k1rr2/3q4/1p1p3p/pPn2ppP/8/2P1NQ2/5PP1/1R3RK1 w - - 4 27",
+   "orientation": "white",
+   "solution": [
+    "f3a8",
+    "c8c7",
+    "e3d5"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô f3!",
+   "explanation": "Chuỗi chuẩn (Chiếu hết trong 2 nước): Qa8+ Kc7 Nd5# (Nguồn Lichess #tkB4z)."
+  },
+  {
+   "id": "lichess_9kepf",
+   "title": "Chiếu hết kinh điển #5 · Elo 1295 (Lichess)",
+   "category": "Chiếu hết kinh điển (Mate)",
+   "difficulty": "Trung bình",
+   "fen": "4r1k1/p1p2ppp/2p4q/8/2PP1n1P/5B2/PPQ2PP1/4B1KR b - - 0 22",
+   "orientation": "black",
+   "solution": [
+    "e8e1",
+    "g1h2",
+    "h6h4"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô e8!",
+   "explanation": "Chuỗi chuẩn (Chiếu hết trong 2 nước): Rxe1+ Kh2 Qxh4# (Nguồn Lichess #9kepf)."
+  },
+  {
+   "id": "lichess_rbDqn",
+   "title": "Chiếu hết kinh điển #6 · Elo 1307 (Lichess)",
+   "category": "Chiếu hết kinh điển (Mate)",
+   "difficulty": "Trung bình",
+   "fen": "7k/1p4p1/p2Q1p1p/5P2/4r2r/1P3q2/P5RP/4R2K w - - 0 41",
+   "orientation": "white",
+   "solution": [
+    "d6f8",
+    "h8h7",
+    "f8g7"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô d6!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Chiếu hết trong 2 nước): Qf8+ Kh7 Qxg7# (Nguồn Lichess #rbDqn)."
+  },
+  {
+   "id": "lichess_i1W4t",
+   "title": "Hy sinh phá thành #1 · Elo 1413 (Lichess)",
+   "category": "Hy sinh phá thành (Sacrifice)",
+   "difficulty": "Trung bình",
+   "fen": "4r1k1/pp3p1p/6p1/4q3/2nN2Q1/2N5/PPP3PP/R5K1 b - - 3 22",
+   "orientation": "black",
+   "solution": [
+    "e5e3",
+    "g1h1",
+    "e3e1",
+    "a1e1",
+    "e8e1"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô e5!",
+   "explanation": "Chuỗi chuẩn (Chiếu hết trong 3 nước, Hy sinh, Chiếu hết hàng ngang cuối): Qe3+ Kh1 Qe1+ Rxe1 Rxe1# (Nguồn Lichess #i1W4t)."
+  },
+  {
+   "id": "lichess_6ZN2P",
+   "title": "Hy sinh phá thành #2 · Elo 1381 (Lichess)",
+   "category": "Hy sinh phá thành (Sacrifice)",
+   "difficulty": "Trung bình",
+   "fen": "1rb2r2/4Npbk/p2pn1p1/1p2N1PB/5P2/4Q3/1qPK3P/3RR3 w - - 0 25",
+   "orientation": "white",
+   "solution": [
+    "h5g6",
+    "f7g6",
+    "e3h3",
+    "g7h6",
+    "h3h6"
+   ],
+   "hint": "Chú ý nước đi của Tượng ở ô h5!",
+   "explanation": "Chuỗi chuẩn (Chiếu hết trong 3 nước, Hy sinh): Bxg6+ fxg6 Qh3+ Bh6 Qxh6# (Nguồn Lichess #6ZN2P)."
+  },
+  {
+   "id": "lichess_OSykH",
+   "title": "Hy sinh phá thành #3 · Elo 1458 (Lichess)",
+   "category": "Hy sinh phá thành (Sacrifice)",
+   "difficulty": "Trung bình",
+   "fen": "2k3q1/2p5/1p6/5N2/2P5/1K3p2/1P1QrB2/8 w - - 1 50",
+   "orientation": "white",
+   "solution": [
+    "d2e2",
+    "f3e2",
+    "f5e7",
+    "c8d7",
+    "e7g8"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô d2!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Đòn đôi, Hy sinh): Qxe2 fxe2 Ne7+ Kd7 Nxg8 (Nguồn Lichess #OSykH)."
+  },
+  {
+   "id": "lichess_jgK8K",
+   "title": "Hy sinh phá thành #4 · Elo 1692 (Lichess)",
+   "category": "Hy sinh phá thành (Sacrifice)",
+   "difficulty": "Nâng cao",
+   "fen": "2br3k/2Q2R2/pp1q1n1P/3p4/3P4/P7/1PP5/1K6 w - - 5 36",
+   "orientation": "white",
+   "solution": [
+    "f7h7",
+    "f6h7",
+    "c7g7"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô f7!",
+   "explanation": "Chuỗi chuẩn (Hy sinh, Tàn cuộc, Chiếu hết trong 2 nước): Rh7+ Nxh7 Qg7# (Nguồn Lichess #jgK8K)."
+  },
+  {
+   "id": "lichess_yaiTd",
+   "title": "Hy sinh phá thành #5 · Elo 1650 (Lichess)",
+   "category": "Hy sinh phá thành (Sacrifice)",
+   "difficulty": "Nâng cao",
+   "fen": "4r2Q/3b1k2/5p1Q/q2Pn3/8/Pp6/1BpR1P2/2K4R b - - 0 32",
+   "orientation": "black",
+   "solution": [
+    "e5d3",
+    "d2d3",
+    "e8e1",
+    "h1e1",
+    "a5e1",
+    "d3d1",
+    "c2d1q"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô e5!",
+   "explanation": "Chuỗi chuẩn (Hy sinh, Phong cấp): Nd3+ Rxd3 Re1+ Rxe1 Qxe1+ Rd1 cxd1=Q# (Nguồn Lichess #yaiTd)."
+  },
+  {
+   "id": "lichess_iQYiJ",
+   "title": "Tàn cuộc chiến thuật #1 · Elo 814 (Lichess)",
+   "category": "Tàn cuộc chiến thuật (Endgame)",
+   "difficulty": "Cơ bản",
+   "fen": "8/8/7K/7P/2ppk1P1/8/2P5/8 b - - 0 46",
+   "orientation": "black",
+   "solution": [
+    "d4d3",
+    "c2d3",
+    "c4d3",
+    "g4g5",
+    "d3d2",
+    "g5g6",
+    "d2d1q"
+   ],
+   "hint": "Chú ý nước đi của Tốt ở ô d4!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Phong cấp): d3 cxd3+ cxd3 g5 d2 g6 d1=Q (Nguồn Lichess #iQYiJ)."
+  },
+  {
+   "id": "lichess_eAyty",
+   "title": "Tàn cuộc chiến thuật #2 · Elo 887 (Lichess)",
+   "category": "Tàn cuộc chiến thuật (Endgame)",
+   "difficulty": "Cơ bản",
+   "fen": "7r/1kp5/r5p1/P6p/2P5/1N1q1pR1/1P3P2/2R3K1 w - - 1 28",
+   "orientation": "white",
+   "solution": [
+    "b3c5",
+    "b7c8",
+    "c5d3"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô b3!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Đòn đôi): Nc5+ Kc8 Nxd3 (Nguồn Lichess #eAyty)."
+  },
+  {
+   "id": "lichess_iLtnL",
+   "title": "Tàn cuộc chiến thuật #3 · Elo 833 (Lichess)",
+   "category": "Tàn cuộc chiến thuật (Endgame)",
+   "difficulty": "Cơ bản",
+   "fen": "2Q3bk/q5p1/3p1p1p/3Pp3/4P2N/2P2RPP/6PK/1r6 b - - 2 39",
+   "orientation": "black",
+   "solution": [
+    "a7g1"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô a7!",
+   "explanation": "Chuỗi chuẩn (Chiếu hết trong 1 nước, Tàn cuộc): Qg1# (Nguồn Lichess #iLtnL)."
+  },
+  {
+   "id": "lichess_M2qYv",
+   "title": "Tàn cuộc chiến thuật #4 · Elo 1249 (Lichess)",
+   "category": "Tàn cuộc chiến thuật (Endgame)",
+   "difficulty": "Trung bình",
+   "fen": "5kr1/pp6/2p1Pp2/3p1p1p/3P1P1P/8/PP5K/6R1 w - - 3 33",
+   "orientation": "white",
+   "solution": [
+    "e6e7",
+    "f8e7",
+    "g1g8"
+   ],
+   "hint": "Chú ý nước đi của Tốt ở ô e6!",
+   "explanation": "Chuỗi chuẩn (Đánh lạc hướng, Tàn cuộc): e7+ Kxe7 Rxg8 (Nguồn Lichess #M2qYv)."
+  },
+  {
+   "id": "lichess_qkJGi",
+   "title": "Tàn cuộc chiến thuật #5 · Elo 1566 (Lichess)",
+   "category": "Tàn cuộc chiến thuật (Endgame)",
+   "difficulty": "Trung bình",
+   "fen": "4r3/p1k1rq2/1p6/1Pp1R1Pp/P1Pp1p1P/3P1Q2/5P2/4R1K1 b - - 0 41",
+   "orientation": "black",
+   "solution": [
+    "e7e5",
+    "e1e5",
+    "e8e5",
+    "f3c6",
+    "c7b8",
+    "c6d6",
+    "f7c7"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô e7!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc): Rxe5 Rxe5 Rxe5 Qc6+ Kb8 Qd6+ Qc7 (Nguồn Lichess #qkJGi)."
+  },
+  {
+   "id": "lichess_Y1cvM",
+   "title": "Tàn cuộc chiến thuật #6 · Elo 1253 (Lichess)",
+   "category": "Tàn cuộc chiến thuật (Endgame)",
+   "difficulty": "Trung bình",
+   "fen": "6k1/p5pp/1p2R3/6q1/3P1p2/8/P1P1KRPP/8 b - - 9 31",
+   "orientation": "black",
+   "solution": [
+    "g5g4",
+    "e2d2",
+    "g4e6"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô g5!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Đòn đôi): Qg4+ Kd2 Qxe6 (Nguồn Lichess #Y1cvM)."
+  }
+ ]
+}

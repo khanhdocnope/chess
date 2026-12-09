@@ -1,0 +1,21 @@
+# Rust build output
+/target/
+**/*.rs.bk
+
+# Upstream Python source extracted for reference (not part of the Rust app)
+/_src/
+
+# Python helper scripts
+__pycache__/
+*.pyc
+
+# Local runtime data / secrets
+.env
+data/
+*.log
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
