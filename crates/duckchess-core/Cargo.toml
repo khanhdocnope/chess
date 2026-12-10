@@ -1,0 +1,27 @@
+[package]
+name = "duckchess-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+shakmaty.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+image.workspace = true
+base64.workspace = true
+log.workspace = true
+ureq = { version = "2", default-features = false, features = ["tls", "json", "native-certs"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+tar = "0.4"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+
+[features]
+default = []
+capture = ["dep:xcap"]
+
+[dependencies.xcap]
+version = "0.7"
+optional = true

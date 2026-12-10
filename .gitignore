@@ -1,18 +1,15 @@
-# Rust build output
-/target/
-**/*.rs.bk
+/target
+/dist
+frontend/node_modules/
+frontend/dist/
+tools/stockfish/
+.env
+*.log
 
 # Upstream Python source extracted for reference (not part of the Rust app)
 /_src/
-
-# Python helper scripts
 __pycache__/
 *.pyc
-
-# Local runtime data / secrets
-.env
-data/
-*.log
 
 # Editor / OS
 .vscode/

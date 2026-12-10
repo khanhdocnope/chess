@@ -1,0 +1,17 @@
+pub mod capture;
+pub mod chessx;
+pub mod config;
+pub mod engine;
+pub mod game;
+pub mod highlight;
+pub mod imgops;
+pub mod live;
+pub mod locate;
+pub mod openings;
+pub mod processor;
+pub mod quality;
+pub mod stockfish_install;
+pub mod tactics;
+pub mod updater;
+pub mod vision;
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");

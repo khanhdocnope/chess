@@ -1,0 +1,2313 @@
+{
+ "categories": [
+  "Tất cả chủ đề",
+  "Đòn đôi (Fork)",
+  "Ghim quân (Pin)",
+  "Xiên quân (Skewer)",
+  "Chiếu mở (Discovered)",
+  "Đánh lạc hướng (Deflection)",
+  "Chiếu hết kinh điển (Mate)",
+  "Hy sinh phá thành (Sacrifice)",
+  "Tàn cuộc chiến thuật (Endgame)"
+ ],
+ "tactics": [
+  {
+   "id": "lichess_yHzk0",
+   "title": "Đòn đôi #1 · Elo 966 (Lichess)",
+   "category": "Đòn đôi (Fork)",
+   "difficulty": "Cơ bản",
+   "fen": "4r2r/1pp3k1/p5q1/3PppN1/3n4/3P2Q1/PPB3PP/R4RK1 b - - 2 25",
+   "orientation": "black",
+   "solution": [
+    "d4e2",
+    "g1f2",
+    "e2g3"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô d4!",
+   "explanation": "Chuỗi chuẩn (Đòn đôi): Ne2+ Kf2 Nxg3 (Nguồn Lichess #yHzk0)."
+  },
+  {
+   "id": "lichess_urDw1",
+   "title": "Đòn đôi #2 · Elo 869 (Lichess)",
+   "category": "Đòn đôi (Fork)",
+   "difficulty": "Cơ bản",
+   "fen": "1r4k1/p4pp1/4p1p1/P3P3/4Bn2/RP5P/3r1PP1/2R3K1 b - - 4 31",
+   "orientation": "black",
+   "solution": [
+    "f4e2",
+    "g1h2",
+    "e2c1"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô f4!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Đòn đôi): Ne2+ Kh2 Nxc1 (Nguồn Lichess #urDw1)."
+  },
+  {
+   "id": "lichess_MZnCt",
+   "title": "Đòn đôi #3 · Elo 879 (Lichess)",
+   "category": "Đòn đôi (Fork)",
+   "difficulty": "Cơ bản",
+   "fen": "r1b2r1k/1ppnq1p1/1b1p3p/pP2p3/P1Q1P2N/B1PP2p1/5P1P/RN3RK1 w - - 0 18",
+   "orientation": "white",
+   "solution": [
+    "h4g6",
+    "h8h7",
+    "g6e7"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô h4!",
+   "explanation": "Chuỗi chuẩn (Đòn đôi): Ng6+ Kh7 Nxe7 (Nguồn Lichess #MZnCt)."
+  },
+  {
+   "id": "lichess_dzLRN",
+   "title": "Đòn đôi #4 · Elo 1563 (Lichess)",
+   "category": "Đòn đôi (Fork)",
+   "difficulty": "Trung bình",
+   "fen": "8/kp2Q2p/pn6/2N5/8/PKN2q2/2P5/8 b - - 5 34",
+   "orientation": "black",
+   "solution": [
+    "f3c3",
+    "b3c3",
+    "b6d5",
+    "c3d3",
+    "d5e7"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô f3!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Đòn đôi, Hy sinh): Qxc3+ Kxc3 Nd5+ Kd3 Nxe7 (Nguồn Lichess #dzLRN)."
+  },
+  {
+   "id": "lichess_lET90",
+   "title": "Đòn đôi #5 · Elo 1559 (Lichess)",
+   "category": "Đòn đôi (Fork)",
+   "difficulty": "Trung bình",
+   "fen": "r2qr1k1/2p1bp1p/p1b3p1/n3R2n/1p1P4/4QN1P/PPB2PP1/RNB3K1 b - - 4 20",
+   "orientation": "black",
+   "solution": [
+    "a5c4",
+    "e3d3",
+    "c4e5"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô a5!",
+   "explanation": "Chuỗi chuẩn (Đòn đôi): Nc4 Qd3 Nxe5 (Nguồn Lichess #lET90)."
+  },
+  {
+   "id": "lichess_GvjQx",
+   "title": "Đòn đôi #6 · Elo 1354 (Lichess)",
+   "category": "Đòn đôi (Fork)",
+   "difficulty": "Trung bình",
+   "fen": "1R4Q1/4k3/2p2p2/3p1np1/6K1/8/7r/8 b - - 2 49",
+   "orientation": "black",
+   "solution": [
+    "f5h6",
+    "g4g3",
+    "h6g8"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô f5!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Đòn đôi): Nh6+ Kg3 Nxg8 (Nguồn Lichess #GvjQx)."
+  },
+  {
+   "id": "lichess_qoQH9",
+   "title": "Ghim quân #1 · Elo 980 (Lichess)",
+   "category": "Ghim quân (Pin)",
+   "difficulty": "Cơ bản",
+   "fen": "r2q1k2/5pp1/6p1/p2P3r/1pPN4/5Qn1/PP4PP/R5K1 w - - 0 24",
+   "orientation": "white",
+   "solution": [
+    "d4e6",
+    "f8g8",
+    "e6d8"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô d4!",
+   "explanation": "Chuỗi chuẩn (Ghim quân): Ne6+ Kg8 Nxd8 (Nguồn Lichess #qoQH9)."
+  },
+  {
+   "id": "lichess_qBnlU",
+   "title": "Ghim quân #2 · Elo 989 (Lichess)",
+   "category": "Ghim quân (Pin)",
+   "difficulty": "Cơ bản",
+   "fen": "r3k2r/ppp2ppp/2n5/4q3/8/1P3B2/P1PPQ1PP/R1B2K2 w kq - 5 16",
+   "orientation": "white",
+   "solution": [
+    "f3c6",
+    "b7c6",
+    "e2e5"
+   ],
+   "hint": "Chú ý nước đi của Tượng ở ô f3!",
+   "explanation": "Chuỗi chuẩn (Ghim quân): Bxc6+ bxc6 Qxe5+ (Nguồn Lichess #qBnlU)."
+  },
+  {
+   "id": "lichess_i1Z9c",
+   "title": "Ghim quân #3 · Elo 688 (Lichess)",
+   "category": "Ghim quân (Pin)",
+   "difficulty": "Cơ bản",
+   "fen": "8/5p2/4p3/1p1pPpkP/1P1P1Nn1/r1P3P1/2R3K1/8 b - - 12 55",
+   "orientation": "black",
+   "solution": [
+    "g4e3",
+    "g2f3",
+    "e3c2"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô g4!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Đòn đôi, Ghim quân): Ne3+ Kf3 Nxc2 (Nguồn Lichess #i1Z9c)."
+  },
+  {
+   "id": "lichess_QDk8B",
+   "title": "Ghim quân #4 · Elo 1338 (Lichess)",
+   "category": "Ghim quân (Pin)",
+   "difficulty": "Trung bình",
+   "fen": "r6r/1ppk4/3pq2b/p3n2Q/1nP1N3/8/PP3PPP/1K1R1B1R w - - 0 24",
+   "orientation": "white",
+   "solution": [
+    "e4c5",
+    "d7e7",
+    "c5e6"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô e4!",
+   "explanation": "Chuỗi chuẩn (Ghim quân): Nc5+ Ke7 Nxe6 (Nguồn Lichess #QDk8B)."
+  },
+  {
+   "id": "lichess_W1cby",
+   "title": "Ghim quân #5 · Elo 1411 (Lichess)",
+   "category": "Ghim quân (Pin)",
+   "difficulty": "Trung bình",
+   "fen": "3r2r1/1pk5/p3p3/2P2p1p/1PPN3n/6P1/P4P2/R2R2K1 b - - 1 25",
+   "orientation": "black",
+   "solution": [
+    "d8d4",
+    "d1d4",
+    "h4f3",
+    "g1g2",
+    "f3d4"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô d8!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Đòn đôi, Hy sinh): Rxd4 Rxd4 Nf3+ Kg2 Nxd4 (Nguồn Lichess #W1cby)."
+  },
+  {
+   "id": "lichess_3T2CY",
+   "title": "Ghim quân #6 · Elo 1353 (Lichess)",
+   "category": "Ghim quân (Pin)",
+   "difficulty": "Trung bình",
+   "fen": "8/7p/1Pk3p1/2P2P2/3B3K/7P/r7/8 b - - 0 45",
+   "orientation": "black",
+   "solution": [
+    "a2a4",
+    "h4g5",
+    "a4d4"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô a2!",
+   "explanation": "Chuỗi chuẩn (Ghim quân, Tàn cuộc): Ra4 Kg5 Rxd4 (Nguồn Lichess #3T2CY)."
+  },
+  {
+   "id": "lichess_GIkK2",
+   "title": "Xiên quân #1 · Elo 996 (Lichess)",
+   "category": "Xiên quân (Skewer)",
+   "difficulty": "Cơ bản",
+   "fen": "k7/1p6/p7/Q7/3P1P1K/4PbP1/1Pr5/8 b - - 6 44",
+   "orientation": "black",
+   "solution": [
+    "c2h2",
+    "h4g5",
+    "h2h5",
+    "g5g6",
+    "h5a5"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô c2!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Xiên quân): Rh2+ Kg5 Rh5+ Kg6 Rxa5 (Nguồn Lichess #GIkK2)."
+  },
+  {
+   "id": "lichess_cLpd9",
+   "title": "Xiên quân #2 · Elo 862 (Lichess)",
+   "category": "Xiên quân (Skewer)",
+   "difficulty": "Cơ bản",
+   "fen": "8/P5R1/4p3/r3k2p/8/6P1/1K6/8 w - - 0 47",
+   "orientation": "white",
+   "solution": [
+    "g7g5",
+    "e5e4",
+    "g5a5"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô g7!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Xiên quân): Rg5+ Ke4 Rxa5 (Nguồn Lichess #cLpd9)."
+  },
+  {
+   "id": "lichess_3ZZNP",
+   "title": "Xiên quân #3 · Elo 991 (Lichess)",
+   "category": "Xiên quân (Skewer)",
+   "difficulty": "Cơ bản",
+   "fen": "8/ppr2k2/7R/6p1/6P1/4p3/PP5P/1K6 w - - 0 33",
+   "orientation": "white",
+   "solution": [
+    "h6h7",
+    "f7f6",
+    "h7c7",
+    "e3e2",
+    "c7c1"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô h6!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Xiên quân): Rh7+ Kf6 Rxc7 e2 Rc1 (Nguồn Lichess #3ZZNP)."
+  },
+  {
+   "id": "lichess_ZAfSX",
+   "title": "Xiên quân #4 · Elo 1655 (Lichess)",
+   "category": "Xiên quân (Skewer)",
+   "difficulty": "Trung bình",
+   "fen": "1R6/6kp/6p1/ppB5/4P1P1/P1Pr3q/1P2Q3/6K1 b - - 0 32",
+   "orientation": "black",
+   "solution": [
+    "d3g3",
+    "g1f2",
+    "g3g2",
+    "f2e1",
+    "g2e2"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô d3!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Xiên quân): Rg3+ Kf2 Rg2+ Ke1 Rxe2+ (Nguồn Lichess #ZAfSX)."
+  },
+  {
+   "id": "lichess_2vmlX",
+   "title": "Xiên quân #5 · Elo 1638 (Lichess)",
+   "category": "Xiên quân (Skewer)",
+   "difficulty": "Trung bình",
+   "fen": "4r1k1/2p2ppp/pp6/2bP3q/2BN1Pb1/3Q2P1/PPP4R/2K3B1 b - - 0 22",
+   "orientation": "black",
+   "solution": [
+    "e8e1",
+    "c1d2",
+    "e1d1",
+    "d2c3",
+    "d1d3"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô e8!",
+   "explanation": "Chuỗi chuẩn (Xiên quân, Đòn đôi): Re1+ Kd2 Rd1+ Kc3 Rxd3+ (Nguồn Lichess #2vmlX)."
+  },
+  {
+   "id": "lichess_Lr4kb",
+   "title": "Xiên quân #6 · Elo 1622 (Lichess)",
+   "category": "Xiên quân (Skewer)",
+   "difficulty": "Trung bình",
+   "fen": "2kr3r/1p1qbp2/2pp4/Q3p3/P3P1b1/3PPNp1/1PP1N1K1/5R1R w - - 0 21",
+   "orientation": "white",
+   "solution": [
+    "h1h8",
+    "d8h8",
+    "a5a8",
+    "c8c7",
+    "a8h8"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô h1!",
+   "explanation": "Chuỗi chuẩn (Xiên quân): Rxh8 Rxh8 Qa8+ Kc7 Qxh8 (Nguồn Lichess #Lr4kb)."
+  },
+  {
+   "id": "lichess_rkIH2",
+   "title": "Chiếu mở #1 · Elo 852 (Lichess)",
+   "category": "Chiếu mở (Discovered)",
+   "difficulty": "Cơ bản",
+   "fen": "r5k1/ppp2pp1/3p1n1p/3P1q2/4r3/PBPQ3P/1P3PP1/R3R1K1 b - - 6 19",
+   "orientation": "black",
+   "solution": [
+    "e4e1",
+    "a1e1",
+    "f5d3"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô e4!",
+   "explanation": "Chuỗi chuẩn (Chiếu mở / Tấn công mở): Rxe1+ Rxe1 Qxd3 (Nguồn Lichess #rkIH2)."
+  },
+  {
+   "id": "lichess_MGsC4",
+   "title": "Chiếu mở #2 · Elo 853 (Lichess)",
+   "category": "Chiếu mở (Discovered)",
+   "difficulty": "Cơ bản",
+   "fen": "r6r/pp2kpp1/2q1p2p/2b5/2Q1N3/6P1/PP2PP1P/R2R2K1 b - - 0 18",
+   "orientation": "black",
+   "solution": [
+    "c5f2",
+    "e4f2",
+    "c6c4"
+   ],
+   "hint": "Chú ý nước đi của Tượng ở ô c5!",
+   "explanation": "Chuỗi chuẩn (Chiếu mở / Tấn công mở): Bxf2+ Nxf2 Qxc4 (Nguồn Lichess #MGsC4)."
+  },
+  {
+   "id": "lichess_eF734",
+   "title": "Chiếu mở #3 · Elo 912 (Lichess)",
+   "category": "Chiếu mở (Discovered)",
+   "difficulty": "Cơ bản",
+   "fen": "8/pr6/8/RP3k2/2p5/6K1/1P6/8 w - - 3 48",
+   "orientation": "white",
+   "solution": [
+    "b5b6",
+    "f5e4",
+    "b6a7"
+   ],
+   "hint": "Chú ý nước đi của Tốt ở ô b5!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Chiếu mở / Tấn công mở): b6+ Ke4 bxa7 (Nguồn Lichess #eF734)."
+  },
+  {
+   "id": "lichess_uJBAh",
+   "title": "Chiếu mở #4 · Elo 1294 (Lichess)",
+   "category": "Chiếu mở (Discovered)",
+   "difficulty": "Trung bình",
+   "fen": "5rk1/5pp1/7p/p1Q1bq2/P1P5/1P3P2/6PP/3RR1K1 b - - 0 32",
+   "orientation": "black",
+   "solution": [
+    "e5h2",
+    "g1h2",
+    "f5c5"
+   ],
+   "hint": "Chú ý nước đi của Tượng ở ô e5!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Chiếu mở / Tấn công mở): Bxh2+ Kxh2 Qxc5 (Nguồn Lichess #uJBAh)."
+  },
+  {
+   "id": "lichess_bNhfI",
+   "title": "Chiếu mở #5 · Elo 1527 (Lichess)",
+   "category": "Chiếu mở (Discovered)",
+   "difficulty": "Trung bình",
+   "fen": "5rk1/1p3pp1/p3pb1p/3p4/3P1Q1P/1PP3R1/2PK1P1q/8 w - - 2 23",
+   "orientation": "white",
+   "solution": [
+    "g3g7",
+    "g8g7",
+    "f4h2"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô g3!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Chiếu mở / Tấn công mở): Rxg7+ Kxg7 Qxh2 (Nguồn Lichess #bNhfI)."
+  },
+  {
+   "id": "lichess_57gzp",
+   "title": "Chiếu mở #6 · Elo 1587 (Lichess)",
+   "category": "Chiếu mở (Discovered)",
+   "difficulty": "Trung bình",
+   "fen": "r1b4r/ppp3pp/8/2k1Nn2/2B2B2/8/Pbn2KPP/3R4 w - - 8 27",
+   "orientation": "white",
+   "solution": [
+    "d1d5",
+    "c5b6",
+    "d5b5",
+    "b6a6",
+    "b5b2",
+    "b7b5",
+    "c4b5"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô d1!",
+   "explanation": "Chuỗi chuẩn (Đòn đôi, Chiếu mở / Tấn công mở): Rd5+ Kb6 Rb5+ Ka6 Rxb2+ b5 Bxb5+ (Nguồn Lichess #57gzp)."
+  },
+  {
+   "id": "lichess_Ex2M6",
+   "title": "Đánh lạc hướng #1 · Elo 1394 (Lichess)",
+   "category": "Đánh lạc hướng (Deflection)",
+   "difficulty": "Trung bình",
+   "fen": "2rq3k/p5p1/7p/1p6/8/1B4PR/P4Q1P/7K b - - 0 27",
+   "orientation": "black",
+   "solution": [
+    "c8c1",
+    "h1g2",
+    "d8a8",
+    "f2f3",
+    "c1g1",
+    "g2g1",
+    "a8f3"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô c8!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Đánh lạc hướng): Rc1+ Kg2 Qa8+ Qf3 Rg1+ Kxg1 Qxf3 (Nguồn Lichess #Ex2M6)."
+  },
+  {
+   "id": "lichess_3xFwJ",
+   "title": "Đánh lạc hướng #2 · Elo 1517 (Lichess)",
+   "category": "Đánh lạc hướng (Deflection)",
+   "difficulty": "Trung bình",
+   "fen": "1k6/pN3pp1/K6p/3n4/4P3/1P4P1/7P/8 b - - 0 42",
+   "orientation": "black",
+   "solution": [
+    "d5c7",
+    "a6a5",
+    "b8b7"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô d5!",
+   "explanation": "Chuỗi chuẩn (Đánh lạc hướng, Tàn cuộc): Nc7+ Ka5 Kxb7 (Nguồn Lichess #3xFwJ)."
+  },
+  {
+   "id": "lichess_wo23b",
+   "title": "Đánh lạc hướng #3 · Elo 1348 (Lichess)",
+   "category": "Đánh lạc hướng (Deflection)",
+   "difficulty": "Trung bình",
+   "fen": "6rk/3bq1r1/4p1Rp/p2p1p2/2pP1P2/2P1P1QP/P1B5/6RK w - - 6 29",
+   "orientation": "white",
+   "solution": [
+    "g6h6",
+    "g7h7",
+    "g3g8"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô g6!",
+   "explanation": "Chuỗi chuẩn (Đánh lạc hướng, Chiếu hết trong 2 nước, Chiếu mở / Tấn công mở): Rxh6+ Rh7 Qxg8# (Nguồn Lichess #wo23b)."
+  },
+  {
+   "id": "lichess_5JQdm",
+   "title": "Đánh lạc hướng #4 · Elo 1793 (Lichess)",
+   "category": "Đánh lạc hướng (Deflection)",
+   "difficulty": "Nâng cao",
+   "fen": "8/8/8/p4p2/P7/1P6/3pK3/2kB4 b - - 9 57",
+   "orientation": "black",
+   "solution": [
+    "f5f4",
+    "b3b4",
+    "f4f3",
+    "e2f3",
+    "c1d1"
+   ],
+   "hint": "Chú ý nước đi của Tốt ở ô f5!",
+   "explanation": "Chuỗi chuẩn (Đánh lạc hướng, Tàn cuộc): f4 b4 f3+ Kxf3 Kxd1 (Nguồn Lichess #5JQdm)."
+  },
+  {
+   "id": "lichess_K8cTO",
+   "title": "Đánh lạc hướng #5 · Elo 1649 (Lichess)",
+   "category": "Đánh lạc hướng (Deflection)",
+   "difficulty": "Nâng cao",
+   "fen": "1qr1r3/5pk1/p4p1p/1p2b3/8/2PQ2Pb/1PB2P1P/2R1R1K1 w - - 2 33",
+   "orientation": "white",
+   "solution": [
+    "d3h7",
+    "g7f8",
+    "h7h6",
+    "f8e7",
+    "h6h3"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô d3!",
+   "explanation": "Chuỗi chuẩn (Đánh lạc hướng, Đòn đôi): Qh7+ Kf8 Qxh6+ Ke7 Qxh3 (Nguồn Lichess #K8cTO)."
+  },
+  {
+   "id": "lichess_wSAay",
+   "title": "Chiếu hết kinh điển #1 · Elo 870 (Lichess)",
+   "category": "Chiếu hết kinh điển (Mate)",
+   "difficulty": "Cơ bản",
+   "fen": "r5k1/2Q2ppp/q3p3/3p4/8/8/5RPK/8 w - - 0 33",
+   "orientation": "white",
+   "solution": [
+    "c7f7",
+    "g8h8",
+    "f7f8",
+    "a8f8",
+    "f2f8"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô c7!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Chiếu hết trong 3 nước, Hy sinh): Qxf7+ Kh8 Qf8+ Rxf8 Rxf8# (Nguồn Lichess #wSAay)."
+  },
+  {
+   "id": "lichess_jN1tz",
+   "title": "Chiếu hết kinh điển #2 · Elo 850 (Lichess)",
+   "category": "Chiếu hết kinh điển (Mate)",
+   "difficulty": "Cơ bản",
+   "fen": "3r4/1p2kp1p/p3pb2/q7/8/N1P1B1Q1/P4PPP/3R2K1 b - - 0 20",
+   "orientation": "black",
+   "solution": [
+    "d8d1"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô d8!",
+   "explanation": "Chuỗi chuẩn (Chiếu hết trong 1 nước, Chiếu hết hàng ngang cuối): Rxd1# (Nguồn Lichess #jN1tz)."
+  },
+  {
+   "id": "lichess_XoV3l",
+   "title": "Chiếu hết kinh điển #3 · Elo 910 (Lichess)",
+   "category": "Chiếu hết kinh điển (Mate)",
+   "difficulty": "Cơ bản",
+   "fen": "r5k1/1pQ2ppp/1p1p4/7P/1n6/rP3P2/1P1q2P1/1KR2B1R w - - 2 24",
+   "orientation": "white",
+   "solution": [
+    "c7c8",
+    "a8c8",
+    "c1c8"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô c7!",
+   "explanation": "Chuỗi chuẩn (Chiếu hết trong 2 nước, Hy sinh, Chiếu hết hàng ngang cuối): Qc8+ Rxc8 Rxc8# (Nguồn Lichess #XoV3l)."
+  },
+  {
+   "id": "lichess_tkB4z",
+   "title": "Chiếu hết kinh điển #4 · Elo 1290 (Lichess)",
+   "category": "Chiếu hết kinh điển (Mate)",
+   "difficulty": "Trung bình",
+   "fen": "2k1rr2/3q4/1p1p3p/pPn2ppP/8/2P1NQ2/5PP1/1R3RK1 w - - 4 27",
+   "orientation": "white",
+   "solution": [
+    "f3a8",
+    "c8c7",
+    "e3d5"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô f3!",
+   "explanation": "Chuỗi chuẩn (Chiếu hết trong 2 nước): Qa8+ Kc7 Nd5# (Nguồn Lichess #tkB4z)."
+  },
+  {
+   "id": "lichess_9kepf",
+   "title": "Chiếu hết kinh điển #5 · Elo 1295 (Lichess)",
+   "category": "Chiếu hết kinh điển (Mate)",
+   "difficulty": "Trung bình",
+   "fen": "4r1k1/p1p2ppp/2p4q/8/2PP1n1P/5B2/PPQ2PP1/4B1KR b - - 0 22",
+   "orientation": "black",
+   "solution": [
+    "e8e1",
+    "g1h2",
+    "h6h4"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô e8!",
+   "explanation": "Chuỗi chuẩn (Chiếu hết trong 2 nước): Rxe1+ Kh2 Qxh4# (Nguồn Lichess #9kepf)."
+  },
+  {
+   "id": "lichess_rbDqn",
+   "title": "Chiếu hết kinh điển #6 · Elo 1307 (Lichess)",
+   "category": "Chiếu hết kinh điển (Mate)",
+   "difficulty": "Trung bình",
+   "fen": "7k/1p4p1/p2Q1p1p/5P2/4r2r/1P3q2/P5RP/4R2K w - - 0 41",
+   "orientation": "white",
+   "solution": [
+    "d6f8",
+    "h8h7",
+    "f8g7"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô d6!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Chiếu hết trong 2 nước): Qf8+ Kh7 Qxg7# (Nguồn Lichess #rbDqn)."
+  },
+  {
+   "id": "lichess_i1W4t",
+   "title": "Hy sinh phá thành #1 · Elo 1413 (Lichess)",
+   "category": "Hy sinh phá thành (Sacrifice)",
+   "difficulty": "Trung bình",
+   "fen": "4r1k1/pp3p1p/6p1/4q3/2nN2Q1/2N5/PPP3PP/R5K1 b - - 3 22",
+   "orientation": "black",
+   "solution": [
+    "e5e3",
+    "g1h1",
+    "e3e1",
+    "a1e1",
+    "e8e1"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô e5!",
+   "explanation": "Chuỗi chuẩn (Chiếu hết trong 3 nước, Hy sinh, Chiếu hết hàng ngang cuối): Qe3+ Kh1 Qe1+ Rxe1 Rxe1# (Nguồn Lichess #i1W4t)."
+  },
+  {
+   "id": "lichess_6ZN2P",
+   "title": "Hy sinh phá thành #2 · Elo 1381 (Lichess)",
+   "category": "Hy sinh phá thành (Sacrifice)",
+   "difficulty": "Trung bình",
+   "fen": "1rb2r2/4Npbk/p2pn1p1/1p2N1PB/5P2/4Q3/1qPK3P/3RR3 w - - 0 25",
+   "orientation": "white",
+   "solution": [
+    "h5g6",
+    "f7g6",
+    "e3h3",
+    "g7h6",
+    "h3h6"
+   ],
+   "hint": "Chú ý nước đi của Tượng ở ô h5!",
+   "explanation": "Chuỗi chuẩn (Chiếu hết trong 3 nước, Hy sinh): Bxg6+ fxg6 Qh3+ Bh6 Qxh6# (Nguồn Lichess #6ZN2P)."
+  },
+  {
+   "id": "lichess_OSykH",
+   "title": "Hy sinh phá thành #3 · Elo 1458 (Lichess)",
+   "category": "Hy sinh phá thành (Sacrifice)",
+   "difficulty": "Trung bình",
+   "fen": "2k3q1/2p5/1p6/5N2/2P5/1K3p2/1P1QrB2/8 w - - 1 50",
+   "orientation": "white",
+   "solution": [
+    "d2e2",
+    "f3e2",
+    "f5e7",
+    "c8d7",
+    "e7g8"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô d2!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Đòn đôi, Hy sinh): Qxe2 fxe2 Ne7+ Kd7 Nxg8 (Nguồn Lichess #OSykH)."
+  },
+  {
+   "id": "lichess_jgK8K",
+   "title": "Hy sinh phá thành #4 · Elo 1692 (Lichess)",
+   "category": "Hy sinh phá thành (Sacrifice)",
+   "difficulty": "Nâng cao",
+   "fen": "2br3k/2Q2R2/pp1q1n1P/3p4/3P4/P7/1PP5/1K6 w - - 5 36",
+   "orientation": "white",
+   "solution": [
+    "f7h7",
+    "f6h7",
+    "c7g7"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô f7!",
+   "explanation": "Chuỗi chuẩn (Hy sinh, Tàn cuộc, Chiếu hết trong 2 nước): Rh7+ Nxh7 Qg7# (Nguồn Lichess #jgK8K)."
+  },
+  {
+   "id": "lichess_yaiTd",
+   "title": "Hy sinh phá thành #5 · Elo 1650 (Lichess)",
+   "category": "Hy sinh phá thành (Sacrifice)",
+   "difficulty": "Nâng cao",
+   "fen": "4r2Q/3b1k2/5p1Q/q2Pn3/8/Pp6/1BpR1P2/2K4R b - - 0 32",
+   "orientation": "black",
+   "solution": [
+    "e5d3",
+    "d2d3",
+    "e8e1",
+    "h1e1",
+    "a5e1",
+    "d3d1",
+    "c2d1q"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô e5!",
+   "explanation": "Chuỗi chuẩn (Hy sinh, Phong cấp): Nd3+ Rxd3 Re1+ Rxe1 Qxe1+ Rd1 cxd1=Q# (Nguồn Lichess #yaiTd)."
+  },
+  {
+   "id": "lichess_iQYiJ",
+   "title": "Tàn cuộc chiến thuật #1 · Elo 814 (Lichess)",
+   "category": "Tàn cuộc chiến thuật (Endgame)",
+   "difficulty": "Cơ bản",
+   "fen": "8/8/7K/7P/2ppk1P1/8/2P5/8 b - - 0 46",
+   "orientation": "black",
+   "solution": [
+    "d4d3",
+    "c2d3",
+    "c4d3",
+    "g4g5",
+    "d3d2",
+    "g5g6",
+    "d2d1q"
+   ],
+   "hint": "Chú ý nước đi của Tốt ở ô d4!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Phong cấp): d3 cxd3+ cxd3 g5 d2 g6 d1=Q (Nguồn Lichess #iQYiJ)."
+  },
+  {
+   "id": "lichess_eAyty",
+   "title": "Tàn cuộc chiến thuật #2 · Elo 887 (Lichess)",
+   "category": "Tàn cuộc chiến thuật (Endgame)",
+   "difficulty": "Cơ bản",
+   "fen": "7r/1kp5/r5p1/P6p/2P5/1N1q1pR1/1P3P2/2R3K1 w - - 1 28",
+   "orientation": "white",
+   "solution": [
+    "b3c5",
+    "b7c8",
+    "c5d3"
+   ],
+   "hint": "Chú ý nước đi của Mã ở ô b3!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Đòn đôi): Nc5+ Kc8 Nxd3 (Nguồn Lichess #eAyty)."
+  },
+  {
+   "id": "lichess_iLtnL",
+   "title": "Tàn cuộc chiến thuật #3 · Elo 833 (Lichess)",
+   "category": "Tàn cuộc chiến thuật (Endgame)",
+   "difficulty": "Cơ bản",
+   "fen": "2Q3bk/q5p1/3p1p1p/3Pp3/4P2N/2P2RPP/6PK/1r6 b - - 2 39",
+   "orientation": "black",
+   "solution": [
+    "a7g1"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô a7!",
+   "explanation": "Chuỗi chuẩn (Chiếu hết trong 1 nước, Tàn cuộc): Qg1# (Nguồn Lichess #iLtnL)."
+  },
+  {
+   "id": "lichess_M2qYv",
+   "title": "Tàn cuộc chiến thuật #4 · Elo 1249 (Lichess)",
+   "category": "Tàn cuộc chiến thuật (Endgame)",
+   "difficulty": "Trung bình",
+   "fen": "5kr1/pp6/2p1Pp2/3p1p1p/3P1P1P/8/PP5K/6R1 w - - 3 33",
+   "orientation": "white",
+   "solution": [
+    "e6e7",
+    "f8e7",
+    "g1g8"
+   ],
+   "hint": "Chú ý nước đi của Tốt ở ô e6!",
+   "explanation": "Chuỗi chuẩn (Đánh lạc hướng, Tàn cuộc): e7+ Kxe7 Rxg8 (Nguồn Lichess #M2qYv)."
+  },
+  {
+   "id": "lichess_qkJGi",
+   "title": "Tàn cuộc chiến thuật #5 · Elo 1566 (Lichess)",
+   "category": "Tàn cuộc chiến thuật (Endgame)",
+   "difficulty": "Trung bình",
+   "fen": "4r3/p1k1rq2/1p6/1Pp1R1Pp/P1Pp1p1P/3P1Q2/5P2/4R1K1 b - - 0 41",
+   "orientation": "black",
+   "solution": [
+    "e7e5",
+    "e1e5",
+    "e8e5",
+    "f3c6",
+    "c7b8",
+    "c6d6",
+    "f7c7"
+   ],
+   "hint": "Chú ý nước đi của Xe ở ô e7!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc): Rxe5 Rxe5 Rxe5 Qc6+ Kb8 Qd6+ Qc7 (Nguồn Lichess #qkJGi)."
+  },
+  {
+   "id": "lichess_Y1cvM",
+   "title": "Tàn cuộc chiến thuật #6 · Elo 1253 (Lichess)",
+   "category": "Tàn cuộc chiến thuật (Endgame)",
+   "difficulty": "Trung bình",
+   "fen": "6k1/p5pp/1p2R3/6q1/3P1p2/8/P1P1KRPP/8 b - - 9 31",
+   "orientation": "black",
+   "solution": [
+    "g5g4",
+    "e2d2",
+    "g4e6"
+   ],
+   "hint": "Chú ý nước đi của Hậu ở ô g5!",
+   "explanation": "Chuỗi chuẩn (Tàn cuộc, Đòn đôi): Qg4+ Kd2 Qxe6 (Nguồn Lichess #Y1cvM)."
+  }
+ ],
+ "general": [
+  {
+   "id": "lichess_FfgsO",
+   "title": "Puzzle #1 · Elo 991 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "r1bqkb1r/pp1pppp1/2n4p/1B1pP3/3P4/5N2/PPP2PPP/R1BQK2R b KQkq - 2 7",
+   "orientation": "black",
+   "solution": [
+    "d8a5",
+    "c2c3",
+    "a5b5"
+   ],
+   "hint": "Chú ý Hậu ở d8 để tạo giành ưu thế lớn, đòn đôi.",
+   "explanation": "Nước Qa5+ khai thác giành ưu thế lớn, đòn đôi, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_zlrHO",
+   "title": "Puzzle #2 · Elo 1006 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "4k3/8/1p3Rpp/3B4/1qP5/1P5P/5PP1/6K1 b - - 0 34",
+   "orientation": "black",
+   "solution": [
+    "b4e1",
+    "g1h2",
+    "e1e5",
+    "g2g3",
+    "e5f6"
+   ],
+   "hint": "Chú ý Hậu ở b4 để tạo tàn cuộc, đòn công phá quyết định.",
+   "explanation": "Nước Qe1+ khai thác tàn cuộc, đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_UuxFS",
+   "title": "Puzzle #3 · Elo 1026 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "rq4k1/2R2ppn/p3p3/1p6/1P1r1Q2/P7/1P3PPP/4R1K1 w - - 0 23",
+   "orientation": "white",
+   "solution": [
+    "f4f7",
+    "g8h8",
+    "f7g7"
+   ],
+   "hint": "Chú ý Hậu ở f4 để tạo chiếu hết trong 2 nước.",
+   "explanation": "Nước Qxf7+ khai thác chiếu hết trong 2 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_xlFde",
+   "title": "Puzzle #4 · Elo 1042 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "3r2kr/ppp2R2/2nb4/4p2Q/8/4P3/PPP3PP/2K5 w - - 10 30",
+   "orientation": "white",
+   "solution": [
+    "h5g6"
+   ],
+   "hint": "Chú ý Hậu ở h5 để tạo chiếu hết trong 1 nước, tàn cuộc.",
+   "explanation": "Nước Qg6# khai thác chiếu hết trong 1 nước, tàn cuộc, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_Jzs7P",
+   "title": "Puzzle #5 · Elo 1064 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "2r3k1/qp4pp/p7/3p4/1P6/P4Q1P/6P1/5R1K w - - 1 27",
+   "orientation": "white",
+   "solution": [
+    "f3f7",
+    "g8h8",
+    "f7f8",
+    "c8f8",
+    "f1f8"
+   ],
+   "hint": "Chú ý Hậu ở f3 để tạo tàn cuộc, chiếu hết trong 3 nước.",
+   "explanation": "Nước Qf7+ khai thác tàn cuộc, chiếu hết trong 3 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_KCTGk",
+   "title": "Puzzle #6 · Elo 1066 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "3r2k1/pnQ2p2/q3p1pB/4Pb1p/8/4PK2/1P2BP1P/6R1 b - - 1 24",
+   "orientation": "black",
+   "solution": [
+    "f5g4",
+    "g1g4",
+    "h5g4",
+    "f3g3",
+    "a6e2"
+   ],
+   "hint": "Chú ý Tượng ở f5 để tạo đòn công phá quyết định.",
+   "explanation": "Nước Bg4+ khai thác đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_1wLqN",
+   "title": "Puzzle #7 · Elo 1072 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "r4r1k/5p2/2R4p/pp6/4QPq1/8/6P1/6K1 w - - 0 42",
+   "orientation": "white",
+   "solution": [
+    "c6h6",
+    "h8g7",
+    "e4h7"
+   ],
+   "hint": "Chú ý Xe ở c6 để tạo tàn cuộc, chiếu hết trong 2 nước.",
+   "explanation": "Nước Rxh6+ khai thác tàn cuộc, chiếu hết trong 2 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_akaov",
+   "title": "Puzzle #8 · Elo 1082 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "8/6p1/4p1p1/1p2Pp2/1P1NkP2/2K4P/5nP1/8 b - - 12 60",
+   "orientation": "black",
+   "solution": [
+    "f2d1",
+    "c3d2",
+    "e4d4"
+   ],
+   "hint": "Chú ý Mã ở f2 để tạo đánh lạc hướng, tàn cuộc.",
+   "explanation": "Nước Nd1+ khai thác đánh lạc hướng, tàn cuộc, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_wV4st",
+   "title": "Puzzle #9 · Elo 1093 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "8/8/2pr2pk/p2q3p/P6P/2Q3P1/5P2/5RK1 w - - 3 44",
+   "orientation": "white",
+   "solution": [
+    "c3h8"
+   ],
+   "hint": "Chú ý Hậu ở c3 để tạo chiếu hết trong 1 nước, tàn cuộc.",
+   "explanation": "Nước Qh8# khai thác chiếu hết trong 1 nước, tàn cuộc, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_XP6fp",
+   "title": "Puzzle #10 · Elo 1097 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "5r1k/p5pp/1p1Q4/8/8/4R1P1/PPq2r1P/5RK1 w - - 0 26",
+   "orientation": "white",
+   "solution": [
+    "d6f8",
+    "f2f8",
+    "f1f8"
+   ],
+   "hint": "Chú ý Hậu ở d6 để tạo chiếu hết hàng cuối, tàn cuộc.",
+   "explanation": "Nước Qxf8+ khai thác chiếu hết hàng cuối, tàn cuộc, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_qLxeT",
+   "title": "Puzzle #11 · Elo 1277 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "r2qkb1r/pp1npppp/2p3b1/8/2NP1BP1/2n2Q1P/PPP2P2/2K1RB1R w kq - 0 14",
+   "orientation": "white",
+   "solution": [
+    "c4d6"
+   ],
+   "hint": "Chú ý Mã ở c4 để tạo ghim quân, chiếu hết trong 1 nước.",
+   "explanation": "Nước Nd6# khai thác ghim quân, chiếu hết trong 1 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_i2Jah",
+   "title": "Puzzle #12 · Elo 1293 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "r3k2r/ppp2p1p/3p2p1/4n3/5P2/2Pb2qP/PP6/RNBKQB1R b kq - 3 14",
+   "orientation": "black",
+   "solution": [
+    "g3f3",
+    "f1e2",
+    "d3e2"
+   ],
+   "hint": "Chú ý Hậu ở g3 để tạo giành ưu thế lớn, đòn đôi.",
+   "explanation": "Nước Qf3+ khai thác giành ưu thế lớn, đòn đôi, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_Dq92I",
+   "title": "Puzzle #13 · Elo 1318 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "3R4/p5qk/8/2p2p2/2P5/8/PPP2KQ1/4r3 b - - 0 36",
+   "orientation": "black",
+   "solution": [
+    "e1e2",
+    "f2e2",
+    "g7g2"
+   ],
+   "hint": "Chú ý Xe ở e1 để tạo đánh lạc hướng, tàn cuộc.",
+   "explanation": "Nước Re2+ khai thác đánh lạc hướng, tàn cuộc, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_I77nr",
+   "title": "Puzzle #14 · Elo 1325 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "r1b2r2/pp2ppbk/3p2p1/q1nPn2P/2PN3P/1PN1BP2/P2Q4/R3KB1R b KQ - 0 16",
+   "orientation": "black",
+   "solution": [
+    "e5f3",
+    "d4f3",
+    "g7c3"
+   ],
+   "hint": "Chú ý Mã ở e5 để tạo đòn công phá quyết định, chiếu/tấn công mở.",
+   "explanation": "Nước Nxf3+ khai thác đòn công phá quyết định, chiếu/tấn công mở, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_LqHun",
+   "title": "Puzzle #15 · Elo 1550 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "2r1r2k/1p4pp/p1bp4/2pN4/P1B1RPq1/2P5/1P3KPP/1Q1R4 b - - 0 26",
+   "orientation": "black",
+   "solution": [
+    "e8e4",
+    "b1e4",
+    "g4d1"
+   ],
+   "hint": "Chú ý Xe ở e8 để tạo giành ưu thế lớn.",
+   "explanation": "Nước Rxe4 khai thác giành ưu thế lớn, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_oaT9l",
+   "title": "Puzzle #16 · Elo 1559 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "1k2r3/1b3Rp1/pp6/3Pr3/1P4p1/6Pq/3Q3P/2R2NK1 b - - 0 32",
+   "orientation": "black",
+   "solution": [
+    "e5e2",
+    "f7f2",
+    "e2d2"
+   ],
+   "hint": "Chú ý Xe ở e5 để tạo đòn công phá quyết định.",
+   "explanation": "Nước Re2 khai thác đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_mO8Ns",
+   "title": "Puzzle #17 · Elo 1573 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "1r4k1/4ppbp/3p2p1/2nP4/r1R1P3/N6P/1P2KPP1/1R2B3 b - - 0 22",
+   "orientation": "black",
+   "solution": [
+    "a4a3",
+    "b2a3",
+    "b8b1"
+   ],
+   "hint": "Chú ý Xe ở a4 để tạo giành ưu thế lớn.",
+   "explanation": "Nước Rxa3 khai thác giành ưu thế lớn, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_DNzUm",
+   "title": "Puzzle #18 · Elo 1598 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "r5k1/5ppp/q3pn2/3p4/p1rP1P2/3Q1B2/5PPP/1RR3K1 w - - 0 24",
+   "orientation": "white",
+   "solution": [
+    "c1c4",
+    "d5c4",
+    "f3a8"
+   ],
+   "hint": "Chú ý Xe ở c1 để tạo giành ưu thế lớn.",
+   "explanation": "Nước Rxc4 khai thác giành ưu thế lớn, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_Cg0vc",
+   "title": "Puzzle #19 · Elo 1612 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "2kb2rr/1p3pp1/bpp1pn2/8/NPP5/6BP/P2R1PP1/3R2K1 w - - 3 32",
+   "orientation": "white",
+   "solution": [
+    "d2d8",
+    "g8d8",
+    "a4b6"
+   ],
+   "hint": "Chú ý Xe ở d2 để tạo chiếu hết trong 2 nước.",
+   "explanation": "Nước Rxd8+ khai thác chiếu hết trong 2 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_2XLLh",
+   "title": "Puzzle #20 · Elo 1616 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "5k2/3R4/4K1p1/6P1/7r/8/8/8 w - - 2 54",
+   "orientation": "white",
+   "solution": [
+    "e6f6",
+    "h4f4",
+    "f6g6"
+   ],
+   "hint": "Chú ý Vua ở e6 để tạo giành ưu thế lớn, tàn cuộc.",
+   "explanation": "Nước Kf6 khai thác giành ưu thế lớn, tàn cuộc, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_pV1Uv",
+   "title": "Puzzle #21 · Elo 1623 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "5r1k/pp1bNp2/3N2p1/4b3/8/7P/P2nB1P1/2R3K1 w - - 1 23",
+   "orientation": "white",
+   "solution": [
+    "d6f7",
+    "f8f7",
+    "e7g6",
+    "h8g8",
+    "g6e5"
+   ],
+   "hint": "Chú ý Mã ở d6 để tạo giành ưu thế lớn, đòn đôi.",
+   "explanation": "Nước Nxf7+ khai thác giành ưu thế lớn, đòn đôi, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_FDyQa",
+   "title": "Puzzle #22 · Elo 1669 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "k1n4r/p1n5/Pp2q2p/2b1Npp1/5B2/8/1P2QPPP/3R2K1 w - - 0 27",
+   "orientation": "white",
+   "solution": [
+    "e2f3",
+    "c7d5",
+    "d1d5"
+   ],
+   "hint": "Chú ý Hậu ở e2 để tạo giành ưu thế lớn.",
+   "explanation": "Nước Qf3+ khai thác giành ưu thế lớn, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_vkQ8t",
+   "title": "Puzzle #23 · Elo 1709 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "5r1k/pp4pp/3p4/8/2PQ2n1/1P4q1/P3RPB1/R4K2 b - - 1 25",
+   "orientation": "black",
+   "solution": [
+    "g4h2",
+    "f1e1",
+    "g3g2"
+   ],
+   "hint": "Chú ý Mã ở g4 để tạo đánh lạc hướng, giành ưu thế lớn.",
+   "explanation": "Nước Nh2+ khai thác đánh lạc hướng, giành ưu thế lớn, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_6tz7K",
+   "title": "Puzzle #24 · Elo 1713 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "2k3r1/ppp1n3/2nb1pq1/3p4/3P4/2P1BB1p/PP3P2/R2QR1NK b - - 2 23",
+   "orientation": "black",
+   "solution": [
+    "g6g2",
+    "f3g2",
+    "h3g2"
+   ],
+   "hint": "Chú ý Hậu ở g6 để tạo chiếu hết trong 2 nước, hy sinh quân.",
+   "explanation": "Nước Qg2+ khai thác chiếu hết trong 2 nước, hy sinh quân, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_qOsxA",
+   "title": "Puzzle #25 · Elo 1728 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "r2k4/1pp1n3/p2p1q1r/2b1ppN1/7Q/P1PP3P/1P3PP1/R3R1K1 w - - 0 21",
+   "orientation": "white",
+   "solution": [
+    "h4h6",
+    "f6h6",
+    "g5f7",
+    "d8d7",
+    "f7h6"
+   ],
+   "hint": "Chú ý Hậu ở h4 để tạo giành ưu thế lớn, thu hút quân vào ô xấu.",
+   "explanation": "Nước Qxh6 khai thác giành ưu thế lớn, thu hút quân vào ô xấu, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_K8SW5",
+   "title": "Puzzle #26 · Elo 1744 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "8/p5k1/1pQ3p1/2n1q3/2Pp1n2/P2P1BB1/4P2r/1R3K2 b - - 1 39",
+   "orientation": "black",
+   "solution": [
+    "h2h1",
+    "f3h1",
+    "e5e2",
+    "f1g1",
+    "f4h3"
+   ],
+   "hint": "Chú ý Xe ở h2 để tạo đánh lạc hướng, chiếu hết trong 3 nước.",
+   "explanation": "Nước Rh1+ khai thác đánh lạc hướng, chiếu hết trong 3 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_LueXq",
+   "title": "Puzzle #27 · Elo 1746 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "3R4/5p1p/5kp1/8/3N1P2/1Pbr4/8/2K5 w - - 6 40",
+   "orientation": "white",
+   "solution": [
+    "d8d6",
+    "f6e7",
+    "d4f5",
+    "g6f5",
+    "d6d3"
+   ],
+   "hint": "Chú ý Xe ở d8 để tạo tàn cuộc, giành ưu thế lớn.",
+   "explanation": "Nước Rd6+ khai thác tàn cuộc, giành ưu thế lớn, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_kzJd5",
+   "title": "Puzzle #28 · Elo 1747 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "8/7p/1pK1k1pP/3NPpP1/5P2/8/4n3/8 b - - 1 64",
+   "orientation": "black",
+   "solution": [
+    "e2d4",
+    "c6c7",
+    "e6d5"
+   ],
+   "hint": "Chú ý Mã ở e2 để tạo đánh lạc hướng, tàn cuộc.",
+   "explanation": "Nước Nd4+ khai thác đánh lạc hướng, tàn cuộc, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_6W5SN",
+   "title": "Puzzle #29 · Elo 1753 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "8/5ppk/2Q1p2p/2R2q2/8/3r1N1P/P4K2/8 b - - 17 39",
+   "orientation": "black",
+   "solution": [
+    "d3f3",
+    "c6f3",
+    "f5c5"
+   ],
+   "hint": "Chú ý Xe ở d3 để tạo đánh lạc hướng, tàn cuộc.",
+   "explanation": "Nước Rxf3+ khai thác đánh lạc hướng, tàn cuộc, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_TBZoK",
+   "title": "Puzzle #30 · Elo 1758 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "r4rk1/ppp2ppp/2n3b1/4p3/4N1Pq/2P4P/PPQ1B3/R1B2K1R b - - 1 14",
+   "orientation": "black",
+   "solution": [
+    "f7f5",
+    "e2c4",
+    "g8h8"
+   ],
+   "hint": "Chú ý Tốt ở f7 để tạo giành ưu thế lớn.",
+   "explanation": "Nước f5 khai thác giành ưu thế lớn, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_SMbvx",
+   "title": "Puzzle #31 · Elo 657 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "r3k2r/1p3ppp/p3p3/qbb4Q/8/8/PPP2PPP/RNB3KR b kq - 5 13",
+   "orientation": "black",
+   "solution": [
+    "a5e1"
+   ],
+   "hint": "Chú ý Hậu ở a5 để tạo chiếu hết trong 1 nước.",
+   "explanation": "Nước Qe1# khai thác chiếu hết trong 1 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_C3UQT",
+   "title": "Puzzle #32 · Elo 708 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "8/8/3p1k2/2p1p3/2P1P3/1P2P3/6r1/1R2K3 b - - 14 53",
+   "orientation": "black",
+   "solution": [
+    "g2g1",
+    "e1d2",
+    "g1b1"
+   ],
+   "hint": "Chú ý Xe ở g2 để tạo tàn cuộc, đòn công phá quyết định.",
+   "explanation": "Nước Rg1+ khai thác tàn cuộc, đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_fV7t6",
+   "title": "Puzzle #33 · Elo 710 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "rn2kr2/p3PpQp/2ppb1p1/q7/3P4/5N2/PpP2PPP/1K1R1B1R b q - 0 14",
+   "orientation": "black",
+   "solution": [
+    "a5a2"
+   ],
+   "hint": "Chú ý Hậu ở a5 để tạo chiếu hết trong 1 nước.",
+   "explanation": "Nước Qxa2# khai thác chiếu hết trong 1 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_KwrZU",
+   "title": "Puzzle #34 · Elo 713 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "r3k2r/p1q2p2/2p1pB2/1pb5/8/1P1P4/1PP2PPP/R2Q1RK1 b kq - 0 17",
+   "orientation": "black",
+   "solution": [
+    "c7h2"
+   ],
+   "hint": "Chú ý Hậu ở c7 để tạo chiếu hết trong 1 nước.",
+   "explanation": "Nước Qxh2# khai thác chiếu hết trong 1 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_OHdK8",
+   "title": "Puzzle #35 · Elo 765 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "8/5R2/4Q1p1/2k1b1B1/6KP/Pr4P1/2p5/8 b - - 4 44",
+   "orientation": "black",
+   "solution": [
+    "b3g3"
+   ],
+   "hint": "Chú ý Xe ở b3 để tạo tàn cuộc, chiếu hết trong 1 nước.",
+   "explanation": "Nước Rxg3# khai thác tàn cuộc, chiếu hết trong 1 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_J0PNR",
+   "title": "Puzzle #36 · Elo 768 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "8/1p2n3/1P1k2p1/4p2p/2K1P2P/7P/8/6B1 w - - 7 63",
+   "orientation": "white",
+   "solution": [
+    "g1c5",
+    "d6d7",
+    "c5e7",
+    "d7e7",
+    "c4d5"
+   ],
+   "hint": "Chú ý Tượng ở g1 để tạo đòn công phá quyết định, tàn cuộc.",
+   "explanation": "Nước Bc5+ khai thác đòn công phá quyết định, tàn cuộc, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_ZZd9K",
+   "title": "Puzzle #37 · Elo 789 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "r3k2r/ppqn1pp1/2pbp2p/8/3Pn2B/3B1Q1P/PPP3P1/4RRK1 w kq - 0 14",
+   "orientation": "white",
+   "solution": [
+    "f3f7"
+   ],
+   "hint": "Chú ý Hậu ở f3 để tạo chiếu hết trong 1 nước.",
+   "explanation": "Nước Qxf7# khai thác chiếu hết trong 1 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_tB7S9",
+   "title": "Puzzle #38 · Elo 938 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "r3r1k1/2pR1ppp/1p6/p3P3/8/5Q2/1q3PPP/4R1K1 w - - 2 34",
+   "orientation": "white",
+   "solution": [
+    "f3f7",
+    "g8h8",
+    "f7g7"
+   ],
+   "hint": "Chú ý Hậu ở f3 để tạo tàn cuộc, chiếu hết trong 2 nước.",
+   "explanation": "Nước Qxf7+ khai thác tàn cuộc, chiếu hết trong 2 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_RSomP",
+   "title": "Puzzle #39 · Elo 964 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "r2qrbk1/1b1n1pp1/ppp1pn1p/2Pp2N1/1P1P4/P2BP3/2Q1NPPP/R1B2RK1 w - - 0 14",
+   "orientation": "white",
+   "solution": [
+    "d3h7",
+    "f6h7",
+    "c2h7"
+   ],
+   "hint": "Chú ý Tượng ở d3 để tạo chiếu hết trong 2 nước.",
+   "explanation": "Nước Bh7+ khai thác chiếu hết trong 2 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_RSYxC",
+   "title": "Puzzle #40 · Elo 965 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "8/p3R1p1/8/kp6/6K1/rP2P3/8/8 w - - 0 36",
+   "orientation": "white",
+   "solution": [
+    "e7a7",
+    "a5b4",
+    "a7a3",
+    "b4a3",
+    "e3e4"
+   ],
+   "hint": "Chú ý Xe ở e7 để tạo tàn cuộc, đòn công phá quyết định.",
+   "explanation": "Nước Rxa7+ khai thác tàn cuộc, đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_VCAij",
+   "title": "Puzzle #41 · Elo 970 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "5r1k/pp3P1P/6Qb/2p5/5q2/8/PP4P1/6NK w - - 1 40",
+   "orientation": "white",
+   "solution": [
+    "g6g8",
+    "f8g8",
+    "f7g8q"
+   ],
+   "hint": "Chú ý Hậu ở g6 để tạo phong cấp, tàn cuộc.",
+   "explanation": "Nước Qg8+ khai thác phong cấp, tàn cuộc, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_GZUS4",
+   "title": "Puzzle #42 · Elo 999 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "4r2k/7n/7R/3p1rq1/p7/1pPK4/1P3R1Q/8 w - - 0 40",
+   "orientation": "white",
+   "solution": [
+    "h6h7",
+    "h8g8",
+    "h7h8"
+   ],
+   "hint": "Chú ý Xe ở h6 để tạo đòn công phá quyết định.",
+   "explanation": "Nước Rxh7+ khai thác đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_4DRtp",
+   "title": "Puzzle #43 · Elo 1010 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "8/8/r3RKP1/8/1P1k4/4p3/8/8 b - - 4 52",
+   "orientation": "black",
+   "solution": [
+    "a6e6",
+    "f6e6",
+    "e3e2",
+    "g6g7",
+    "e2e1q"
+   ],
+   "hint": "Chú ý Xe ở a6 để tạo tàn cuộc, đòn công phá quyết định.",
+   "explanation": "Nước Rxe6+ khai thác tàn cuộc, đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_KwhSd",
+   "title": "Puzzle #44 · Elo 1017 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "7r/ppq2rk1/2p1p1p1/3pP1NP/4b1P1/2P1P3/PP2Q3/R3K3 w Q - 0 23",
+   "orientation": "white",
+   "solution": [
+    "g5e6",
+    "g7g8",
+    "e6c7"
+   ],
+   "hint": "Chú ý Mã ở g5 để tạo giành ưu thế lớn, đòn đôi.",
+   "explanation": "Nước Nxe6+ khai thác giành ưu thế lớn, đòn đôi, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_wajOb",
+   "title": "Puzzle #45 · Elo 1037 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "5rk1/R4pp1/4p3/4N3/3P1n1q/2P2Q2/1r3PP1/5RK1 b - - 3 31",
+   "orientation": "black",
+   "solution": [
+    "f4e2",
+    "f3e2",
+    "b2e2"
+   ],
+   "hint": "Chú ý Mã ở f4 để tạo đòn công phá quyết định.",
+   "explanation": "Nước Ne2+ khai thác đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_e5N0m",
+   "title": "Puzzle #46 · Elo 1042 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "Q1b2r1k/7p/pP6/1q3p2/4pb2/8/P5PP/2RR3K w - - 4 27",
+   "orientation": "white",
+   "solution": [
+    "c1c8",
+    "f8c8",
+    "a8c8"
+   ],
+   "hint": "Chú ý Xe ở c1 để tạo đòn công phá quyết định.",
+   "explanation": "Nước Rxc8 khai thác đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_2qGul",
+   "title": "Puzzle #47 · Elo 1042 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "2r1kb1Q/1p1b1R1p/4p3/p2pP3/P7/1P6/6PP/7K b - - 0 24",
+   "orientation": "black",
+   "solution": [
+    "c8c1",
+    "f7f1",
+    "c1f1"
+   ],
+   "hint": "Chú ý Xe ở c8 để tạo chiếu hết hàng cuối, tàn cuộc.",
+   "explanation": "Nước Rc1+ khai thác chiếu hết hàng cuối, tàn cuộc, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_CbL5g",
+   "title": "Puzzle #48 · Elo 1057 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "5rk1/R1Q4p/8/3p4/3Pp1p1/4P3/1q3PPP/2R3K1 b - - 1 30",
+   "orientation": "black",
+   "solution": [
+    "b2f2",
+    "g1h1",
+    "f2f1",
+    "c1f1",
+    "f8f1"
+   ],
+   "hint": "Chú ý Hậu ở b2 để tạo tàn cuộc, chiếu hết trong 3 nước.",
+   "explanation": "Nước Qxf2+ khai thác tàn cuộc, chiếu hết trong 3 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_72QrC",
+   "title": "Puzzle #49 · Elo 1063 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "2r3k1/pp2R1pp/5p2/3p4/2rP4/5P2/Pq3BPP/R3Q1K1 b - - 1 24",
+   "orientation": "black",
+   "solution": [
+    "c4c1",
+    "e1c1",
+    "c8c1",
+    "a1c1",
+    "b2c1"
+   ],
+   "hint": "Chú ý Xe ở c4 để tạo ghim quân, giành ưu thế lớn.",
+   "explanation": "Nước Rc1 khai thác ghim quân, giành ưu thế lớn, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_e446U",
+   "title": "Puzzle #50 · Elo 1067 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "5R2/6pk/pp1p2rp/3PpB2/2P2q2/3P2PP/PP2Q2K/8 b - - 0 30",
+   "orientation": "black",
+   "solution": [
+    "f4g3",
+    "h2h1",
+    "g3g1"
+   ],
+   "hint": "Chú ý Hậu ở f4 để tạo tàn cuộc, chiếu hết trong 2 nước.",
+   "explanation": "Nước Qxg3+ khai thác tàn cuộc, chiếu hết trong 2 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_y67Bn",
+   "title": "Puzzle #51 · Elo 1079 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "6r1/1p1kn3/1PpqpQ2/6P1/2PP4/7p/P6N/2B2RK1 b - - 0 32",
+   "orientation": "black",
+   "solution": [
+    "d6g3",
+    "g1h1",
+    "g3g2"
+   ],
+   "hint": "Chú ý Hậu ở d6 để tạo chiếu hết trong 2 nước.",
+   "explanation": "Nước Qg3+ khai thác chiếu hết trong 2 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_43dZ4",
+   "title": "Puzzle #52 · Elo 1095 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "r1b1k2r/p4ppp/1pqppn2/8/PP1Q1P2/2P5/4B1PP/RN3RK1 w kq - 0 15",
+   "orientation": "white",
+   "solution": [
+    "e2b5",
+    "c6b5",
+    "a4b5"
+   ],
+   "hint": "Chú ý Tượng ở e2 để tạo giành ưu thế lớn, ghim quân.",
+   "explanation": "Nước Bb5 khai thác giành ưu thế lớn, ghim quân, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_jMKYa",
+   "title": "Puzzle #53 · Elo 1099 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Dễ",
+   "fen": "7r/6pr/5pk1/3p1b2/1P3P2/P4PP1/1B1Q1R2/4R1K1 b - - 0 26",
+   "orientation": "black",
+   "solution": [
+    "h7h1",
+    "g1g2",
+    "h8h2"
+   ],
+   "hint": "Chú ý Xe ở h7 để tạo chiếu hết trong 2 nước.",
+   "explanation": "Nước Rh1+ khai thác chiếu hết trong 2 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_U5O9b",
+   "title": "Puzzle #54 · Elo 1342 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "1r4k1/2p2ppp/8/p1p1q3/PrB1bQ1P/1P2P3/K1PP2P1/2R3R1 b - - 6 21",
+   "orientation": "black",
+   "solution": [
+    "b4a4",
+    "b3a4",
+    "e5b2"
+   ],
+   "hint": "Chú ý Xe ở b4 để tạo chiếu hết trong 2 nước, hy sinh quân.",
+   "explanation": "Nước Rxa4+ khai thác chiếu hết trong 2 nước, hy sinh quân, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_UxUIL",
+   "title": "Puzzle #55 · Elo 1363 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "r1b1r1k1/p2p1p1p/1p1P2p1/2n2n2/2NqN3/5PP1/PP1QB2P/R3R1K1 w - - 7 27",
+   "orientation": "white",
+   "solution": [
+    "d2d4",
+    "f5d4",
+    "e4f6",
+    "g8f8",
+    "f6e8"
+   ],
+   "hint": "Chú ý Hậu ở d2 để tạo giành ưu thế lớn, đòn đôi.",
+   "explanation": "Nước Qxd4 khai thác giành ưu thế lớn, đòn đôi, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_2kbKo",
+   "title": "Puzzle #56 · Elo 1366 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "r4rk1/p3nppp/Q1pbp3/3pq3/N7/P3B1P1/1PP2P1P/R4RK1 w - - 1 17",
+   "orientation": "white",
+   "solution": [
+    "e3f4",
+    "e5f6",
+    "f4d6"
+   ],
+   "hint": "Chú ý Tượng ở e3 để tạo giành ưu thế lớn, xiên quân.",
+   "explanation": "Nước Bf4 khai thác giành ưu thế lớn, xiên quân, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_hpFs6",
+   "title": "Puzzle #57 · Elo 1378 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "r2r3k/p2bq1p1/1pn4p/3Bp3/8/2P5/PK4Q1/5RR1 w - - 2 33",
+   "orientation": "white",
+   "solution": [
+    "f1f7",
+    "e7f7",
+    "d5f7"
+   ],
+   "hint": "Chú ý Xe ở f1 để tạo đòn công phá quyết định.",
+   "explanation": "Nước Rf7 khai thác đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_s43JC",
+   "title": "Puzzle #58 · Elo 1391 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "6k1/2p2p2/p1pp2p1/4rb1P/4P3/5P2/q1PQ3R/1rBK3R w - - 5 27",
+   "orientation": "white",
+   "solution": [
+    "h5g6",
+    "b1c1",
+    "d2c1"
+   ],
+   "hint": "Chú ý Tốt ở h5 để tạo giành ưu thế lớn.",
+   "explanation": "Nước hxg6 khai thác giành ưu thế lớn, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_WFiLN",
+   "title": "Puzzle #59 · Elo 1401 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "8/6pk/6np/1p2pq2/p3N2P/P1PQ2P1/1P4K1/8 w - - 7 44",
+   "orientation": "white",
+   "solution": [
+    "e4g5",
+    "f5g5",
+    "h4g5"
+   ],
+   "hint": "Chú ý Mã ở e4 để tạo đòn công phá quyết định, tàn cuộc.",
+   "explanation": "Nước Ng5+ khai thác đòn công phá quyết định, tàn cuộc, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_CRY6l",
+   "title": "Puzzle #60 · Elo 1408 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "2q2rk1/R2r1pbp/6p1/6B1/2P1p3/1P2Q2P/5PP1/4R1K1 b - - 2 26",
+   "orientation": "black",
+   "solution": [
+    "g7d4",
+    "e3e4",
+    "d4a7"
+   ],
+   "hint": "Chú ý Tượng ở g7 để tạo giành ưu thế lớn, đòn đôi.",
+   "explanation": "Nước Bd4 khai thác giành ưu thế lớn, đòn đôi, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_gzZmY",
+   "title": "Puzzle #61 · Elo 1411 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "k3q3/p1R3p1/1p4p1/3pp1Pp/1N1P4/6K1/5P2/8 w - - 0 36",
+   "orientation": "white",
+   "solution": [
+    "b4c6",
+    "e8c6",
+    "c7c6"
+   ],
+   "hint": "Chú ý Mã ở b4 để tạo giành ưu thế lớn, tàn cuộc.",
+   "explanation": "Nước Nc6 khai thác giành ưu thế lớn, tàn cuộc, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_PboBn",
+   "title": "Puzzle #62 · Elo 1431 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "1k4r1/ppp3r1/8/4NQ1p/P2P4/2q5/4KRP1/8 w - - 0 38",
+   "orientation": "white",
+   "solution": [
+    "f5f8",
+    "g8f8",
+    "f2f8"
+   ],
+   "hint": "Chú ý Hậu ở f5 để tạo hy sinh quân, chiếu hết hàng cuối.",
+   "explanation": "Nước Qf8+ khai thác hy sinh quân, chiếu hết hàng cuối, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_Zfbcj",
+   "title": "Puzzle #63 · Elo 1433 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "4R3/5pk1/2p3pp/2Pp4/qr1P3P/6P1/5Q1K/8 w - - 1 37",
+   "orientation": "white",
+   "solution": [
+    "e8e7",
+    "b4b2",
+    "f2b2"
+   ],
+   "hint": "Chú ý Xe ở e8 để tạo tàn cuộc, đòn công phá quyết định.",
+   "explanation": "Nước Re7 khai thác tàn cuộc, đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_EKAhd",
+   "title": "Puzzle #64 · Elo 1438 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "8/8/8/4P3/8/5p1p/3k1K2/8 w - - 0 46",
+   "orientation": "white",
+   "solution": [
+    "f2f3",
+    "h3h2",
+    "f3g2",
+    "h2h1q",
+    "g2h1"
+   ],
+   "hint": "Chú ý Vua ở f2 để tạo đòn công phá quyết định, tàn cuộc.",
+   "explanation": "Nước Kxf3 khai thác đòn công phá quyết định, tàn cuộc, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_QBG7y",
+   "title": "Puzzle #65 · Elo 1447 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "1r1r3k/pppq1p1p/1n2pp2/4P1QB/1bP5/1P2n3/P5PP/2R2RK1 w - - 0 20",
+   "orientation": "white",
+   "solution": [
+    "g5f6",
+    "h8g8",
+    "h5f7",
+    "d7f7",
+    "f6f7"
+   ],
+   "hint": "Chú ý Hậu ở g5 để tạo đòn công phá quyết định.",
+   "explanation": "Nước Qxf6+ khai thác đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_tCjza",
+   "title": "Puzzle #66 · Elo 1449 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "8/5pkp/6p1/2n5/2r2PP1/2N2RKP/8/8 b - - 5 38",
+   "orientation": "black",
+   "solution": [
+    "c4c3",
+    "f3c3",
+    "c5e4",
+    "g3f3",
+    "e4c3"
+   ],
+   "hint": "Chú ý Xe ở c4 để tạo tàn cuộc, đòn công phá quyết định.",
+   "explanation": "Nước Rxc3 khai thác tàn cuộc, đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_bLhMD",
+   "title": "Puzzle #67 · Elo 1550 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "r2q3k/pp5p/3p1n2/1PpQ1RB1/3b4/6P1/PP4KP/R7 b - - 4 22",
+   "orientation": "black",
+   "solution": [
+    "f6d5",
+    "g5d8",
+    "d5e3"
+   ],
+   "hint": "Chú ý Mã ở f6 để tạo giành ưu thế lớn.",
+   "explanation": "Nước Nxd5 khai thác giành ưu thế lớn, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_6Oh5S",
+   "title": "Puzzle #68 · Elo 1555 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "r2qr1k1/ppp2p1p/6pB/8/2bp4/2nP1Q2/P1PK1PPP/4R2R w - - 0 18",
+   "orientation": "white",
+   "solution": [
+    "e1e8",
+    "d8e8",
+    "f3f6",
+    "e8f8",
+    "h6f8"
+   ],
+   "hint": "Chú ý Xe ở e1 để tạo đòn công phá quyết định.",
+   "explanation": "Nước Rxe8+ khai thác đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_ZGQyl",
+   "title": "Puzzle #69 · Elo 1558 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "r3kb1r/p1Q2ppp/4p3/3p1b2/2PPn3/5N2/PPn1PPPP/R1BK1B1R b kq - 0 10",
+   "orientation": "black",
+   "solution": [
+    "e4f2",
+    "d1d2",
+    "f8b4"
+   ],
+   "hint": "Chú ý Mã ở e4 để tạo chiếu hết trong 2 nước, đòn đôi.",
+   "explanation": "Nước Nxf2+ khai thác chiếu hết trong 2 nước, đòn đôi, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_yuOW9",
+   "title": "Puzzle #70 · Elo 1571 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "8/5k2/3q1p1p/p2n2pP/Pn1QB3/1P1N2P1/5PK1/8 b - - 10 45",
+   "orientation": "black",
+   "solution": [
+    "d5f4",
+    "g3f4",
+    "d6d4"
+   ],
+   "hint": "Chú ý Mã ở d5 để tạo tàn cuộc, đòn công phá quyết định.",
+   "explanation": "Nước Nf4+ khai thác tàn cuộc, đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_ALTAp",
+   "title": "Puzzle #71 · Elo 1582 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "3q1r1k/6R1/1r1p3P/3Ppb2/8/Pp3P2/1P4Q1/2K4R w - - 5 31",
+   "orientation": "white",
+   "solution": [
+    "g7h7",
+    "f5h7",
+    "g2g7"
+   ],
+   "hint": "Chú ý Xe ở g7 để tạo dọn đường, chiếu hết trong 2 nước.",
+   "explanation": "Nước Rh7+ khai thác dọn đường, chiếu hết trong 2 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_CM5Wq",
+   "title": "Puzzle #72 · Elo 1593 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "8/6K1/5p1p/7P/5k2/1p6/8/1B6 b - - 0 51",
+   "orientation": "black",
+   "solution": [
+    "f4g5",
+    "g7f7",
+    "f6f5",
+    "f7e6",
+    "f5f4"
+   ],
+   "hint": "Chú ý Vua ở f4 để tạo tàn cuộc, đòn công phá quyết định.",
+   "explanation": "Nước Kg5 khai thác tàn cuộc, đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_a8Ury",
+   "title": "Puzzle #73 · Elo 1594 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "6k1/2q3p1/1pP1p2p/pP1pP1nR/P2P2P1/5rN1/3Q3P/6K1 b - - 6 36",
+   "orientation": "black",
+   "solution": [
+    "f3g3",
+    "h2g3",
+    "g5f3",
+    "g1h1",
+    "f3d2"
+   ],
+   "hint": "Chú ý Xe ở f3 để tạo tàn cuộc, đòn công phá quyết định.",
+   "explanation": "Nước Rxg3+ khai thác tàn cuộc, đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_uevHx",
+   "title": "Puzzle #74 · Elo 1596 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "8/R4pk1/8/p3n3/2P3p1/1P6/1PKR1r2/8 b - - 3 46",
+   "orientation": "black",
+   "solution": [
+    "g4g3",
+    "d2f2",
+    "g3f2"
+   ],
+   "hint": "Chú ý Tốt ở g4 để tạo giành ưu thế lớn, tàn cuộc.",
+   "explanation": "Nước g3 khai thác giành ưu thế lớn, tàn cuộc, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_eUwFN",
+   "title": "Puzzle #75 · Elo 1606 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "2r2r1k/p5pp/8/8/Q7/6R1/P2q1PPP/5RK1 b - - 6 23",
+   "orientation": "black",
+   "solution": [
+    "d2f2",
+    "f1f2",
+    "c8c1",
+    "a4d1",
+    "c1d1",
+    "f2f1",
+    "d1f1"
+   ],
+   "hint": "Chú ý Hậu ở d2 để tạo tàn cuộc, hy sinh quân.",
+   "explanation": "Nước Qxf2+ khai thác tàn cuộc, hy sinh quân, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_FfS9Y",
+   "title": "Puzzle #76 · Elo 1607 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "8/p7/2R1r3/2p2k1p/3r4/PP1p3K/6P1/3R4 w - - 0 39",
+   "orientation": "white",
+   "solution": [
+    "d1f1",
+    "d4f4",
+    "f1f4",
+    "f5f4",
+    "c6e6"
+   ],
+   "hint": "Chú ý Xe ở d1 để tạo tàn cuộc, đòn công phá quyết định.",
+   "explanation": "Nước Rf1+ khai thác tàn cuộc, đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_e7YYw",
+   "title": "Puzzle #77 · Elo 1613 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Trung bình",
+   "fen": "r2q1rk1/4bppp/pn2pn2/1b6/3PPB2/P4N1P/1PQN1PP1/2R1R1K1 w - - 1 23",
+   "orientation": "white",
+   "solution": [
+    "f4c7",
+    "d8c8",
+    "c7b6",
+    "c8c2",
+    "c1c2"
+   ],
+   "hint": "Chú ý Tượng ở f4 để tạo giành ưu thế lớn, cản đường.",
+   "explanation": "Nước Bc7 khai thác giành ưu thế lớn, cản đường, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_LvCDf",
+   "title": "Puzzle #78 · Elo 1703 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "8/3r2pk/5p1p/4p3/4Pn2/2R1QP1q/1P3P1P/6RK b - - 4 36",
+   "orientation": "black",
+   "solution": [
+    "d7d1",
+    "e3f4",
+    "d1g1",
+    "h1g1",
+    "e5f4"
+   ],
+   "hint": "Chú ý Xe ở d7 để tạo tàn cuộc, đòn công phá quyết định.",
+   "explanation": "Nước Rd1 khai thác tàn cuộc, đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_hYCtu",
+   "title": "Puzzle #79 · Elo 1708 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "2r3k1/7p/4q1p1/p2rp3/8/4Q3/P5PP/3R1RK1 w - - 0 28",
+   "orientation": "white",
+   "solution": [
+    "e3b3",
+    "d5d6",
+    "d1d6",
+    "e6b3",
+    "a2b3"
+   ],
+   "hint": "Chú ý Hậu ở e3 để tạo giành ưu thế lớn, ghim quân.",
+   "explanation": "Nước Qb3 khai thác giành ưu thế lớn, ghim quân, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_p8UeZ",
+   "title": "Puzzle #80 · Elo 1710 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "1b1rr1k1/p3qp2/2p5/2R3p1/3p1P1p/1P1N3B/P2QP3/4R1K1 b - - 1 32",
+   "orientation": "black",
+   "solution": [
+    "b8f4",
+    "d3f4",
+    "e7c5"
+   ],
+   "hint": "Chú ý Tượng ở b8 để tạo giành ưu thế lớn, đánh lạc hướng.",
+   "explanation": "Nước Bxf4 khai thác giành ưu thế lớn, đánh lạc hướng, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_lRcW0",
+   "title": "Puzzle #81 · Elo 1710 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "2r1kb1r/1q3p1p/2p1pp2/Q2p1b2/3P4/2N1P3/PP2BPPP/2R2RK1 b k - 0 16",
+   "orientation": "black",
+   "solution": [
+    "c8a8",
+    "a5a8",
+    "b7a8"
+   ],
+   "hint": "Chú ý Xe ở c8 để tạo giành ưu thế lớn, bắt quân bị kẹt.",
+   "explanation": "Nước Ra8 khai thác giành ưu thế lớn, bắt quân bị kẹt, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_WhpDi",
+   "title": "Puzzle #82 · Elo 1716 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "8/2b2q1k/pp3p1P/3p1N2/P3b1Q1/1P4PR/2r1p3/6K1 w - - 0 40",
+   "orientation": "white",
+   "solution": [
+    "g4g7",
+    "f7g7",
+    "h6g7",
+    "h7g6",
+    "g7g8q",
+    "g6f5",
+    "h3h5"
+   ],
+   "hint": "Chú ý Hậu ở g4 để tạo phong cấp, chiếu/tấn công mở.",
+   "explanation": "Nước Qg7+ khai thác phong cấp, chiếu/tấn công mở, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_hMQWz",
+   "title": "Puzzle #83 · Elo 1717 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "8/4Qpbk/3p2p1/3P4/1P2P2p/5PqP/6R1/7K b - - 3 43",
+   "orientation": "black",
+   "solution": [
+    "g3h3",
+    "h1g1",
+    "g7d4"
+   ],
+   "hint": "Chú ý Hậu ở g3 để tạo đòn công phá quyết định, tàn cuộc.",
+   "explanation": "Nước Qxh3+ khai thác đòn công phá quyết định, tàn cuộc, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_xvBMq",
+   "title": "Puzzle #84 · Elo 1720 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "8/6R1/1pk1pp1P/4b3/r3P3/5P2/P1P5/1K5R b - - 0 34",
+   "orientation": "black",
+   "solution": [
+    "a4b4",
+    "b1c1",
+    "e5f4",
+    "c1d1",
+    "b4b1",
+    "d1e2",
+    "b1h1"
+   ],
+   "hint": "Chú ý Xe ở a4 để tạo tàn cuộc, giành ưu thế lớn.",
+   "explanation": "Nước Rb4+ khai thác tàn cuộc, giành ưu thế lớn, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_mcnqo",
+   "title": "Puzzle #85 · Elo 1727 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "R7/P7/2p1r3/1bB5/3P4/2k2P2/8/3K4 b - - 0 54",
+   "orientation": "black",
+   "solution": [
+    "b5a4",
+    "d1c1",
+    "e6e1"
+   ],
+   "hint": "Chú ý Tượng ở b5 để tạo tàn cuộc, chiếu hết trong 2 nước.",
+   "explanation": "Nước Ba4+ khai thác tàn cuộc, chiếu hết trong 2 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_XNtXX",
+   "title": "Puzzle #86 · Elo 1729 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "5rk1/5ppp/1p2p3/8/4qP2/2PQb1P1/PPK4P/1N1R3R b - - 2 24",
+   "orientation": "black",
+   "solution": [
+    "e4a4",
+    "b2b3",
+    "a4a2"
+   ],
+   "hint": "Chú ý Hậu ở e4 để tạo chiếu hết trong 2 nước.",
+   "explanation": "Nước Qa4+ khai thác chiếu hết trong 2 nước, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_5i3kr",
+   "title": "Puzzle #87 · Elo 1735 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "r4rk1/ppp2pb1/3p3Q/7P/2PNN1nq/8/PP2PPP1/R3KB2 w Q - 0 19",
+   "orientation": "white",
+   "solution": [
+    "h6g7",
+    "g8g7",
+    "d4f5",
+    "g7h8",
+    "f5h4"
+   ],
+   "hint": "Chú ý Hậu ở h6 để tạo giành ưu thế lớn, thu hút quân vào ô xấu.",
+   "explanation": "Nước Qxg7+ khai thác giành ưu thế lớn, thu hút quân vào ô xấu, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_GWbHF",
+   "title": "Puzzle #88 · Elo 1742 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "r1bq1b1r/pp2pk2/2p1p1pp/4P3/1nP5/3B4/PP3PPP/R1BQ1RK1 w - - 1 13",
+   "orientation": "white",
+   "solution": [
+    "d3g6",
+    "f7g6",
+    "d1d8"
+   ],
+   "hint": "Chú ý Tượng ở d3 để tạo đòn công phá quyết định, chiếu/tấn công mở.",
+   "explanation": "Nước Bxg6+ khai thác đòn công phá quyết định, chiếu/tấn công mở, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_T8zMd",
+   "title": "Puzzle #89 · Elo 1742 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "5rk1/Qb1p2pp/p1qn4/8/8/P1N2PP1/1PP4P/R4RK1 b - - 1 19",
+   "orientation": "black",
+   "solution": [
+    "f8f3",
+    "f1f3",
+    "c6f3",
+    "a7b8",
+    "d6c8",
+    "c3d5",
+    "f3d5"
+   ],
+   "hint": "Chú ý Xe ở f8 để tạo giành ưu thế lớn.",
+   "explanation": "Nước Rxf3 khai thác giành ưu thế lớn, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_tvxJO",
+   "title": "Puzzle #90 · Elo 1743 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "5r1k/p1p3pp/2Q5/6n1/3P1q2/5P1P/PP3PKR/R7 b - - 2 24",
+   "orientation": "black",
+   "solution": [
+    "g5f3",
+    "c6f3",
+    "f4f3"
+   ],
+   "hint": "Chú ý Mã ở g5 để tạo tàn cuộc, đòn công phá quyết định.",
+   "explanation": "Nước Nxf3 khai thác tàn cuộc, đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_z7D22",
+   "title": "Puzzle #91 · Elo 1747 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "r4qnr/bb3pk1/3pp1pN/6P1/pp1nP3/3P4/PP2BQPP/R1B2R1K w - - 7 25",
+   "orientation": "white",
+   "solution": [
+    "f2f7",
+    "f8f7",
+    "f1f7"
+   ],
+   "hint": "Chú ý Hậu ở f2 để tạo chiếu hết trong 2 nước, đòn đôi.",
+   "explanation": "Nước Qxf7+ khai thác chiếu hết trong 2 nước, đòn đôi, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_g2GkA",
+   "title": "Puzzle #92 · Elo 1749 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "8/8/2p5/2P4R/3R1k2/5P1K/r5rP/8 b - - 5 40",
+   "orientation": "black",
+   "solution": [
+    "f4e3",
+    "d4c4",
+    "g2h2",
+    "h3g4",
+    "a2g2",
+    "g4f5",
+    "h2h5"
+   ],
+   "hint": "Chú ý Vua ở f4 để tạo tàn cuộc, đòn công phá quyết định.",
+   "explanation": "Nước Ke3 khai thác tàn cuộc, đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_3eMQe",
+   "title": "Puzzle #93 · Elo 1751 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "r6k/5Qbp/4r1p1/1b1nN3/p2q4/B7/RP3PPP/4R1K1 w - - 0 25",
+   "orientation": "white",
+   "solution": [
+    "f7e6",
+    "g7e5",
+    "e6e5",
+    "d4e5",
+    "e1e5"
+   ],
+   "hint": "Chú ý Hậu ở f7 để tạo đòn công phá quyết định, ăn quân không được bảo vệ.",
+   "explanation": "Nước Qxe6 khai thác đòn công phá quyết định, ăn quân không được bảo vệ, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_0V4mL",
+   "title": "Puzzle #94 · Elo 1759 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "2k2rr1/1pp3b1/p3p1q1/8/3PP2p/1B2QP1P/PP4P1/3R1RK1 b - - 0 28",
+   "orientation": "black",
+   "solution": [
+    "g7d4",
+    "b3e6",
+    "c8b8"
+   ],
+   "hint": "Chú ý Tượng ở g7 để tạo đòn công phá quyết định, ghim quân.",
+   "explanation": "Nước Bxd4 khai thác đòn công phá quyết định, ghim quân, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_Mwoyv",
+   "title": "Puzzle #95 · Elo 1840 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "r4rk1/1pqbbppp/P2ppn2/8/2B1PP2/2NP1Q2/1BP3PP/R4RK1 b - - 0 14",
+   "orientation": "black",
+   "solution": [
+    "c7b6",
+    "g1h1",
+    "b6b2"
+   ],
+   "hint": "Chú ý Hậu ở c7 để tạo đòn công phá quyết định, đòn đôi.",
+   "explanation": "Nước Qb6+ khai thác đòn công phá quyết định, đòn đôi, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_34bwf",
+   "title": "Puzzle #96 · Elo 1849 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "rn1q1rk1/1b3ppp/p2pp2B/8/Pp3N2/1N4Q1/1bP2PPP/R4RK1 w - - 0 17",
+   "orientation": "white",
+   "solution": [
+    "h6g7",
+    "b2g7",
+    "f4h5",
+    "d8f6",
+    "h5f6"
+   ],
+   "hint": "Chú ý Tượng ở h6 để tạo đòn công phá quyết định, hy sinh quân.",
+   "explanation": "Nước Bxg7 khai thác đòn công phá quyết định, hy sinh quân, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_axpw6",
+   "title": "Puzzle #97 · Elo 1870 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "r7/2Q1R1r1/p6k/1p1p1pq1/2nP4/P1P3P1/5P1P/5RK1 w - - 3 32",
+   "orientation": "white",
+   "solution": [
+    "e7g7",
+    "g5g7",
+    "c7c6",
+    "g7g6",
+    "c6a8"
+   ],
+   "hint": "Chú ý Xe ở e7 để tạo đòn công phá quyết định, đòn đôi.",
+   "explanation": "Nước Rxg7 khai thác đòn công phá quyết định, đòn đôi, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_cReaP",
+   "title": "Puzzle #98 · Elo 1885 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "8/2p5/1p1p1kp1/1P1Pp2p/p1P1KP1P/P5P1/8/8 w - - 0 36",
+   "orientation": "white",
+   "solution": [
+    "f4e5",
+    "d6e5",
+    "c4c5",
+    "b6c5",
+    "d5d6",
+    "c7d6",
+    "b5b6"
+   ],
+   "hint": "Chú ý Tốt ở f4 để tạo tàn cuộc, đòn công phá quyết định.",
+   "explanation": "Nước fxe5+ khai thác tàn cuộc, đòn công phá quyết định, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_NUd2b",
+   "title": "Puzzle #99 · Elo 1892 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "2rq2r1/3nbp1k/pp2p2B/4Nb2/2pP2nQ/2N5/PP2BP1P/R3K3 w Q - 5 23",
+   "orientation": "white",
+   "solution": [
+    "h6g5",
+    "h7g7",
+    "g5e7"
+   ],
+   "hint": "Chú ý Tượng ở h6 để tạo giành ưu thế lớn, chiếu/tấn công mở.",
+   "explanation": "Nước Bg5+ khai thác giành ưu thế lớn, chiếu/tấn công mở, giành ưu thế quyết định."
+  },
+  {
+   "id": "lichess_whUrM",
+   "title": "Puzzle #100 · Elo 1895 (Lichess)",
+   "category": "Puzzle",
+   "difficulty": "Nâng cao",
+   "fen": "r2q1rk1/pb3pbp/n2p2pB/2pP4/4N3/P2B1N2/3Q1PPP/5RK1 w - - 1 16",
+   "orientation": "white",
+   "solution": [
+    "h6g7",
+    "g8g7",
+    "d2b2",
+    "f7f6",
+    "b2b7"
+   ],
+   "hint": "Chú ý Tượng ở h6 để tạo giành ưu thế lớn, thu hút quân vào ô xấu.",
+   "explanation": "Nước Bxg7 khai thác giành ưu thế lớn, thu hút quân vào ô xấu, giành ưu thế quyết định."
+  }
+ ]
+}
