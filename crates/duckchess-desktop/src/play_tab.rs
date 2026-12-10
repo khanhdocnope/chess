@@ -144,7 +144,7 @@ impl PlayTab {
                 });
             } else if ui.button(if self.paused { "▶" } else { "⏸" }).clicked() { self.paused = !self.paused; }
             if ui.button("Ván mới").clicked() { let f = self.start_fen.clone(); self.new_game(&f); }
-            if ui.button("⇅ Lật bàn").clicked() { self.flipped = !self.flipped; }
+            if ui.button("Lật bàn").clicked() { self.flipped = !self.flipped; }
             ui.checkbox(&mut self.show_suggestions, "Gợi ý");
         });
         ui.horizontal(|ui| {
@@ -162,10 +162,13 @@ impl PlayTab {
             if ui.button("Sao chép PGN").clicked() { ui.ctx().copy_text(self.game.pgn()); self.status = "Đã sao chép PGN.".into(); }
         });
         ui.separator();
+        let avail = ui.available_size();
+        let board_size = (avail.x - 380.0).min(avail.y - 24.0).clamp(320.0, 1200.0);
         ui.horizontal_top(|ui| {
             let (mut cp, mut mate) = (None, None);
             if let Some(a) = &self.analysis { if let Some(e) = &a.evaluation { if e.kind == "mate" { mate = Some(e.value) } else { cp = Some(e.value) } } }
-            board::eval_bar(ui, 480.0, cp, mate);
+            ui.add_space(8.0);
+            board::eval_bar(ui, board_size, cp, mate);
             let mut arrows = vec![];
             if self.show_suggestions && !self.engine_turn() {
                 if let Some(a) = &self.analysis {
@@ -185,7 +188,7 @@ impl PlayTab {
             }
             let targets = self.selected.map(|s| board::legal_targets(&self.pos, s)).unwrap_or_default();
             let view = BoardView { selected: self.selected, targets: &targets, last_move: self.last_move, arrows: &arrows, check_square: board::king_in_check(&self.pos) };
-            if let Some(sq) = board::draw(ui, &self.pos, self.flipped, 480.0, &view) {
+            if let Some(sq) = board::draw(ui, &self.pos, self.flipped, board_size, &view) {
                 if !self.engine_turn() && self.over().is_none() {
                     if let Some(from) = self.selected {
                         if let Some(m) = board::find_move(&self.pos, from, sq, None) { self.do_move(&m); self.analyzer.cancel(); }

@@ -145,13 +145,15 @@ impl TacticsTab {
         ui.separator();
         let list = self.list();
         let mut pick: Option<usize> = None;
+        let avail = ui.available_size();
+        let board_size = (avail.x - 600.0).min(avail.y - 24.0).clamp(300.0, 1000.0);
         ui.horizontal_top(|ui| {
             egui::ScrollArea::vertical().id_salt("plist").max_height(520.0).max_width(250.0).show(ui, |ui| {
                 ui.set_width(240.0);
                 for (i, p) in list.iter().enumerate() {
                     let pool_idx = general_puzzles().iter().position(|g| g.id == p.id).unwrap_or(0);
                     let open = self.unlocked(pool_idx);
-                    let mark = if self.done.contains(&p.id) { "✔ " } else if open { "" } else { "🔒 " };
+                    let mark = if self.done.contains(&p.id) { "✔ " } else { "" };
                     let text = format!("{mark}{} · {}", p.title, p.difficulty);
                     if ui.add_enabled(open, egui::SelectableLabel::new(i == self.selected, text)).clicked() { pick = Some(i); }
                 }
@@ -171,7 +173,7 @@ impl TacticsTab {
                     }
                     let flipped = p.orientation == "black";
                     let view = BoardView { selected: self.selected_sq, targets: &targets, last_move: self.last_move, arrows: &arrows, check_square: board::king_in_check(&self.pos) };
-                    if let Some(sq) = board::draw(ui, &self.pos, flipped, 480.0, &view) { self.on_click(sq); }
+                    if let Some(sq) = board::draw(ui, &self.pos, flipped, board_size, &view) { self.on_click(sq); }
                 } else {
                     ui.label("Không có puzzle nào khớp bộ lọc.");
                 }
@@ -181,19 +183,19 @@ impl TacticsTab {
                 ui.label(RichText::new(&self.message).strong());
                 if let Some(p) = self.current() {
                     ui.horizontal(|ui| {
-                        if ui.button("💡 Gợi ý").clicked() { self.hint_level = (self.hint_level + 1).min(2); }
-                        if ui.button("👁 Xem đáp án").clicked() && !self.solved {
+                        if ui.button("Gợi ý").clicked() { self.hint_level = (self.hint_level + 1).min(2); }
+                        if ui.button("Xem đáp án").clicked() && !self.solved {
                             while self.step < p.solution.len() { self.explanation = explain_tactic_move(p, self.step); self.play_solution_move(p); }
                             self.solved = true;
                             self.message = "Đây là lời giải.".into();
                         }
-                        if ui.button("↺ Làm lại").clicked() { self.load_selected(); }
+                        if ui.button("Làm lại").clicked() { self.load_selected(); }
                     });
                     if self.hint_level >= 1 { ui.label(format!("Gợi ý: {}", p.hint)); }
                     if self.hint_level >= 2 { ui.label("(Mũi tên xanh = nước đi tiếp theo)"); }
                     if !self.explanation.is_empty() { ui.separator(); ui.label(&self.explanation); }
                     if self.solved { ui.separator(); ui.label(&p.explanation); }
-                    if self.solved && self.selected + 1 < list.len() && ui.button("Puzzle tiếp theo ▶").clicked() { pick = Some(self.selected + 1); }
+                    if self.solved && self.selected + 1 < list.len() && ui.button("Puzzle tiếp theo").clicked() { pick = Some(self.selected + 1); }
                 }
             });
         });

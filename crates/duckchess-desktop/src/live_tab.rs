@@ -178,10 +178,13 @@ impl LiveTab {
         let pos: Chess = self.game.board_copy();
         let snap = self.game.snapshot();
         let (theme_count, calibrated) = { let e = self.engine.lock().unwrap(); (e.recognizer.theme_count(), e.recognizer.calibrated()) };
+        let avail = ui.available_size();
+        let board_size = (avail.x - 380.0).min(avail.y - 24.0).clamp(320.0, 1200.0);
         ui.horizontal_top(|ui| {
             let (mut cp, mut mate) = (None, None);
             if let Some(a) = &self.analysis { if let Some(e) = &a.evaluation { if e.kind == "mate" { mate = Some(e.value) } else { cp = Some(e.value) } } }
-            board::eval_bar(ui, 480.0, cp, mate);
+            ui.add_space(8.0);
+            board::eval_bar(ui, board_size, cp, mate);
             let mut arrows = vec![];
             if let Some(a) = &self.analysis {
                 for (i, s) in a.suggestions.iter().take(3).enumerate() {
@@ -198,7 +201,7 @@ impl LiveTab {
             });
             let view = BoardView { last_move: last, arrows: &arrows, check_square: board::king_in_check(&pos), ..Default::default() };
             let flipped = self.black_view != (self.engine.lock().unwrap().recognizer.orientation() == Orientation::Black && false);
-            board::draw(ui, &pos, flipped, 480.0, &view);
+            board::draw(ui, &pos, flipped, board_size, &view);
             ui.vertical(|ui| {
                 ui.set_width(300.0);
                 ui.label(format!("Lượt: {} · nước {}", if snap.turn == "white" { "Trắng" } else { "Đen" }, snap.fullmove_number));

@@ -42,8 +42,43 @@ enum SfMsg {
     Finished(Result<(), String>),
 }
 
+fn load_vi_fonts(ctx: &egui::Context) {
+    // Font mặc định của egui thiếu nhiều dấu tiếng Việt (ữ, ộ, ể...) nên hiện thành ô vuông.
+    // Ưu tiên font hệ thống có đầy đủ dấu; font mặc định vẫn giữ làm dự phòng cho ký hiệu.
+    let candidates = [
+        ("segoeui", r"C:\Windows\Fonts\segoeui.ttf"),
+        ("arial", r"C:\Windows\Fonts\arial.ttf"),
+        ("tahoma", r"C:\Windows\Fonts\tahoma.ttf"),
+    ];
+    let mut fonts = egui::FontDefinitions::default();
+    let mut loaded = false;
+    // Chèn ngược thứ tự để Segoe UI (nếu có) đứng đầu danh sách ưu tiên.
+    for &(name, path) in candidates.iter().rev() {
+        if let Ok(bytes) = std::fs::read(path) {
+            fonts
+                .font_data
+                .insert(name.to_string(), Arc::new(egui::FontData::from_owned(bytes)));
+            fonts
+                .families
+                .entry(egui::FontFamily::Proportional)
+                .or_default()
+                .insert(0, name.to_string());
+            fonts
+                .families
+                .entry(egui::FontFamily::Monospace)
+                .or_default()
+                .insert(0, name.to_string());
+            loaded = true;
+        }
+    }
+    if loaded {
+        ctx.set_fonts(fonts);
+    }
+}
+
 impl DuckChess {
     fn new(cc: &eframe::CreationContext<'_>) -> Self {
+        load_vi_fonts(&cc.egui_ctx);
         egui_extras::install_image_loaders(&cc.egui_ctx);
         for (uri, bytes) in board::piece_bytes() {
             cc.egui_ctx.include_bytes(uri, bytes);
@@ -131,7 +166,7 @@ impl eframe::App for DuckChess {
                     ui.label(&self.sf_status);
                 } else if !available {
                     ui.colored_label(egui::Color32::LIGHT_RED, "Chưa có Stockfish.");
-                    if ui.button("⬇ Tải Stockfish").clicked() { self.start_install(ctx); }
+                    if ui.button("Tải Stockfish").clicked() { self.start_install(ctx); }
                 } else {
                     let p = self.analyzer.engine.path().map(|p| p.display().to_string()).unwrap_or_default();
                     ui.label(format!("Stockfish: {p}"));
@@ -145,7 +180,7 @@ impl eframe::App for DuckChess {
                                 self.confirm_delete = false;
                             }
                             if ui.button("Huỷ").clicked() { self.confirm_delete = false; }
-                        } else if ui.button("🗑 Xóa Stockfish").clicked() { self.confirm_delete = true; }
+                        } else if ui.button("Xóa Stockfish").clicked() { self.confirm_delete = true; }
                     } else {
                         ui.weak("(Stockfish ngoài ứng dụng — không xoá từ đây)");
                     }
