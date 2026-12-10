@@ -122,6 +122,7 @@ impl LiveTab {
 
         ui.horizontal(|ui| {
             if capture_supported() {
+                ui.label("Màn hình:");
                 let selected = self.monitors.get(self.monitor_idx).map(|m| format!("{} ({}×{})", m.name, m.width, m.height)).unwrap_or_else(|| "Không có màn hình".into());
                 egui::ComboBox::from_id_salt("mon").selected_text(selected).show_ui(ui, |ui| {
                     for (i, m) in self.monitors.iter().enumerate() {
@@ -129,8 +130,8 @@ impl LiveTab {
                     }
                 });
                 if self.runner.is_none() {
-                    if ui.button("▶ Bắt đầu theo dõi").clicked() { self.start_live(&ctx); }
-                } else if ui.button("⏹ Dừng").clicked() { self.stop_live(); }
+                    if ui.button("Bắt đầu theo dõi").clicked() { self.start_live(&ctx); }
+                } else if ui.button("Dừng theo dõi").clicked() { self.stop_live(); }
                 ui.add(egui::Slider::new(&mut self.interval_ms, 120..=1000).text("ms/khung"));
                 if ui.button("Ván mới / xoá hiệu chỉnh").clicked() {
                     let _ = self.game.reset(STARTING_FEN);
@@ -203,19 +204,36 @@ impl LiveTab {
             let flipped = self.black_view != (self.engine.lock().unwrap().recognizer.orientation() == Orientation::Black && false);
             board::draw(ui, &pos, flipped, board_size, &view);
             ui.vertical(|ui| {
-                ui.set_width(300.0);
-                ui.label(format!("Lượt: {} · nước {}", if snap.turn == "white" { "Trắng" } else { "Đen" }, snap.fullmove_number));
-                if let Some(s) = &snap.last_move_san { ui.label(format!("Nước cuối: {s}")); }
-                if snap.game_over { ui.label(format!("Kết thúc: {}", snap.outcome.clone().unwrap_or_default())); }
-                if let Some(a) = &self.analysis {
-                    if let Some(e) = &a.evaluation { ui.label(format!("Đánh giá: {} (độ sâu {})", board::eval_text(&e.kind, e.value), a.depth.unwrap_or(0))); }
-                    for s in &a.suggestions {
-                        let tag = match s.category.as_str() { "brilliant" => "!! Thiên tài", "best" => "★ Tốt nhất", _ => "• Khá" };
-                        ui.label(format!("{tag}: {}{}", s.san.clone().unwrap_or_else(|| s.mv.clone()), s.reason.as_ref().map(|r| format!(" — {r}")).unwrap_or_default()));
+                ui.set_width(320.0);
+                crate::ui_common::section(ui, "Lượt đi & gợi ý", |ui| {
+                    ui.label(RichText::new(format!("Lượt: {} · nước {}", if snap.turn == "white" { "Trắng" } else { "Đen" }, snap.fullmove_number)).strong().size(15.0));
+                    if let Some(s) = &snap.last_move_san { ui.label(format!("Nước cuối: {s}")); }
+                    if snap.game_over { ui.label(format!("Kết thúc: {}", snap.outcome.clone().unwrap_or_default())); }
+                    match &self.analysis {
+                        Some(a) => {
+                            if let Some(e) = &a.evaluation { ui.label(RichText::new(format!("Đánh giá: {} (độ sâu {})", board::eval_text(&e.kind, e.value), a.depth.unwrap_or(0))).weak()); }
+                            for s in &a.suggestions {
+                                let (tag, col) = match s.category.as_str() {
+                                    "brilliant" => ("Thiên tài", crate::ui_common::BRILLIANT),
+                                    "best" => ("Tốt nhất", crate::ui_common::GOOD),
+                                    _ => ("Khá", crate::ui_common::MUTED),
+                                };
+                                let main = s.san.clone().unwrap_or_else(|| s.mv.clone());
+                                let detail = s.reason.as_ref().map(|r| format!("— {r}")).unwrap_or_default();
+                                crate::ui_common::suggestion_row(ui, tag, &main, &detail, col);
+                            }
+                        }
+                        None => { ui.label(RichText::new("Chưa có gợi ý — đang chờ phân tích…").weak()); }
                     }
-                }
-                ui.separator();
-                ui.label(if calibrated { format!("Đã hiệu chỉnh · {theme_count} giao diện đã học") } else { "Chưa hiệu chỉnh".to_string() });
+                });
+                crate::ui_common::section(ui, "Nhận diện", |ui| {
+                    if calibrated {
+                        crate::ui_common::pill(ui, &format!("Đã hiệu chỉnh · {theme_count} giao diện đã học"), crate::ui_common::PillTone::Good);
+                    } else {
+                        crate::ui_common::pill(ui, "Chưa hiệu chỉnh", crate::ui_common::PillTone::Warn);
+                        ui.label(RichText::new("Nhập FEN của thế đang hiển thị ở mục ảnh lưu sẵn để hiệu chỉnh.").weak());
+                    }
+                });
             });
         });
     }

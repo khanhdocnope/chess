@@ -6,6 +6,7 @@ mod engine_bridge;
 mod live_tab;
 mod play_tab;
 mod tactics_tab;
+mod ui_common;
 
 use std::sync::mpsc::{channel, Receiver};
 use std::sync::Arc;
@@ -14,7 +15,7 @@ use duckchess_core::config::Settings;
 use duckchess_core::engine::StockfishService;
 use duckchess_core::stockfish_install as sfi;
 use duckchess_core::updater::{UpdateChecker, UpdateEvent};
-use eframe::egui;
+use eframe::egui::{self, Color32};
 
 use engine_bridge::Analyzer;
 
@@ -42,6 +43,38 @@ enum SfMsg {
     Finished(Result<(), String>),
 }
 
+/// Theme tối ấm: nền than nâu, nhấn hổ phách, nhịp khoảng cách thống nhất cho cả app.
+fn apply_theme(ctx: &egui::Context) {
+    let mut visuals = egui::Visuals::dark();
+    let panel = Color32::from_rgb(0x21, 0x1D, 0x19);
+    let card = Color32::from_rgb(0x2B, 0x26, 0x20);
+    let text = Color32::from_rgb(0xED, 0xE6, 0xDA);
+    let muted = Color32::from_rgb(0xA7, 0x9B, 0x8A);
+    visuals.panel_fill = panel;
+    visuals.window_fill = card;
+    visuals.extreme_bg_color = Color32::from_rgb(0x17, 0x14, 0x11);
+    visuals.faint_bg_color = card;
+    visuals.hyperlink_color = ui_common::ACCENT;
+    visuals.selection.bg_fill = Color32::from_rgba_unmultiplied(0xD9, 0xA4, 0x41, 90);
+    visuals.selection.stroke.color = ui_common::ACCENT;
+    visuals.widgets.noninteractive.bg_fill = panel;
+    visuals.widgets.noninteractive.fg_stroke.color = muted;
+    visuals.widgets.inactive.bg_fill = Color32::from_rgb(0x37, 0x31, 0x28);
+    visuals.widgets.inactive.fg_stroke.color = text;
+    visuals.widgets.hovered.bg_fill = Color32::from_rgb(0x45, 0x3C, 0x32);
+    visuals.widgets.hovered.fg_stroke.color = text;
+    visuals.widgets.active.bg_fill = ui_common::ACCENT;
+    visuals.widgets.active.fg_stroke.color = panel;
+    visuals.widgets.open.bg_fill = Color32::from_rgb(0x45, 0x3C, 0x32);
+    visuals.widgets.open.fg_stroke.color = text;
+
+    let mut style = egui::Style::default();
+    style.visuals = visuals;
+    style.spacing.item_spacing = egui::vec2(8.0, 6.0);
+    style.spacing.button_padding = egui::vec2(10.0, 5.0);
+    ctx.set_style(style);
+}
+
 fn load_vi_fonts(ctx: &egui::Context) {
     // Font mặc định của egui thiếu nhiều dấu tiếng Việt (ữ, ộ, ể...) nên hiện thành ô vuông.
     // Ưu tiên font hệ thống có đầy đủ dấu; font mặc định vẫn giữ làm dự phòng cho ký hiệu.
@@ -57,7 +90,7 @@ fn load_vi_fonts(ctx: &egui::Context) {
         if let Ok(bytes) = std::fs::read(path) {
             fonts
                 .font_data
-                .insert(name.to_string(), Arc::new(egui::FontData::from_owned(bytes)));
+                .insert(name.to_string(), egui::FontData::from_owned(bytes));
             fonts
                 .families
                 .entry(egui::FontFamily::Proportional)
@@ -139,6 +172,8 @@ impl DuckChess {
 
 impl eframe::App for DuckChess {
     fn update(&mut self, ctx: &egui::Context, _f: &mut eframe::Frame) {
+        // Ép theme tối ấm mỗi frame để không bị theme hệ thống ghi đè.
+        apply_theme(ctx);
         while let Ok(ev) = self.update_rx.try_recv() {
             match ev {
                 UpdateEvent::Available(info, _) => self.update_msg = Some(format!("Có phiên bản mới {} — {}", info.latest_version, info.release_url)),
@@ -154,6 +189,7 @@ impl eframe::App for DuckChess {
                 ui.selectable_value(&mut self.tab, Tab::Tactics, "3. Học & Chiến thuật");
                 if ui.small_button("Kiểm tra cập nhật").clicked() { self.checker.check_async(true); }
             });
+            ui.separator();
             self.pump_install();
             let available = self.analyzer.engine.available();
             let managed = sfi::is_installed();

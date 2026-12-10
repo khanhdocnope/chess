@@ -179,8 +179,10 @@ impl TacticsTab {
                 }
             });
             ui.vertical(|ui| {
-                ui.set_width(300.0);
-                ui.label(RichText::new(&self.message).strong());
+                ui.set_width(320.0);
+                ui.label(RichText::new("Phản hồi").strong().size(13.0));
+                ui.separator();
+                ui.label(RichText::new(&self.message).strong().size(14.0));
                 if let Some(p) = self.current() {
                     ui.horizontal(|ui| {
                         if ui.button("Gợi ý").clicked() { self.hint_level = (self.hint_level + 1).min(2); }

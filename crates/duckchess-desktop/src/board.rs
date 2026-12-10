@@ -88,10 +88,10 @@ pub fn draw(ui: &mut egui::Ui, pos: &Chess, flipped: bool, size: f32, view: &Boa
     for i in 0..8usize {
         let file_sq = Square::new(if flipped { 7 - i } else { i } as u32);
         let c = square_center(rect, file_sq, flipped);
-        painter.text(Pos2::new(c.x + cell * 0.5 - 3.0, rect.bottom() - 2.0), Align2::RIGHT_BOTTOM, (b'a' + file_sq as u8 % 8) as char, FontId::proportional(10.0), Color32::from_black_alpha(140));
+        painter.text(Pos2::new(c.x + cell * 0.5 - 3.0, rect.bottom() - 2.0), Align2::RIGHT_BOTTOM, (b'a' + file_sq as u8 % 8) as char, FontId::proportional(10.0), if (file_sq as usize % 8) % 2 == 1 { Color32::from_black_alpha(150) } else { Color32::from_white_alpha(180) });
         let rank_sq = Square::new((if flipped { i } else { 7 - i } * 8) as u32);
         let c = square_center(rect, rank_sq, flipped);
-        painter.text(Pos2::new(rect.left() + 2.0, c.y - cell * 0.5 + 2.0), Align2::LEFT_TOP, (rank_sq as usize / 8 + 1).to_string(), FontId::proportional(10.0), Color32::from_black_alpha(140));
+        painter.text(Pos2::new(rect.left() + 2.0, c.y - cell * 0.5 + 2.0), Align2::LEFT_TOP, (rank_sq as usize / 8 + 1).to_string(), FontId::proportional(10.0), if (rank_sq as usize / 8) % 2 == 1 { Color32::from_black_alpha(150) } else { Color32::from_white_alpha(180) });
     }
     for t in view.targets {
         let c = square_center(rect, *t, flipped);
@@ -127,6 +127,11 @@ pub fn eval_bar(ui: &mut egui::Ui, height: f32, cp_white: Option<i64>, mate: Opt
     let (resp, painter) = ui.allocate_painter(Vec2::new(22.0, height), Sense::hover());
     let r = resp.rect;
     painter.rect_filled(r, 3.0, Color32::from_gray(40));
+    let border = Stroke::new(1.0, Color32::from_gray(110));
+    painter.line_segment([r.min, Pos2::new(r.max.x, r.min.y)], border);
+    painter.line_segment([Pos2::new(r.max.x, r.min.y), r.max], border);
+    painter.line_segment([r.max, Pos2::new(r.min.x, r.max.y)], border);
+    painter.line_segment([Pos2::new(r.min.x, r.max.y), r.min], border);
     let frac = match (mate, cp_white) {
         (Some(m), _) => if m > 0 { 1.0 } else { 0.0 },
         (None, Some(cp)) => 0.5 + 0.5 * (cp as f32 / 100.0 / 4.0).tanh(),
@@ -141,7 +146,7 @@ pub fn eval_bar(ui: &mut egui::Ui, height: f32, cp_white: Option<i64>, mate: Opt
     };
     let (anchor, col) = if frac >= 0.5 { (Align2::CENTER_BOTTOM, Color32::BLACK) } else { (Align2::CENTER_TOP, Color32::WHITE) };
     let y = if frac >= 0.5 { r.bottom() - 2.0 } else { r.top() + 2.0 };
-    painter.text(Pos2::new(r.center().x, y), anchor, label, FontId::proportional(9.0), col);
+    painter.text(Pos2::new(r.center().x, y), anchor, label, FontId::proportional(10.5), col);
 }
 
 pub fn eval_text(kind: &str, value: i64) -> String {
