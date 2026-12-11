@@ -118,3 +118,13 @@ fn locates_board_in_fullscreen_and_reads_it() {
         assert!(res.confidence > 0.88, "{file}: {}", res.confidence);
     }
 }
+
+#[test]
+fn locates_light_themed_boards_on_light_page() {
+    // Bàn 640 px đặt tại (700,150) trên trang sáng. Trước khi có bước tinh chỉnh, vùng dò lệch đúng một hàng ô (~80 px).
+    for name in ["blue", "brown_lichess", "purple", "green_chesscom"] {
+        let img = fx(&format!("themes/{name}_screen_e4e5.png"));
+        let r = locate_board(&img).unwrap_or_else(|| panic!("{name}: không dò được"));
+        assert!((r.left as i64 - 700).abs() <= 6 && (r.top as i64 - 150).abs() <= 6 && (r.size as i64 - 640).abs() <= 8, "{name}: {r:?}");
+    }
+}

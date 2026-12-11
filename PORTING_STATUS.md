@@ -43,7 +43,20 @@ Tổng cộng 45 test pass: `cargo test --release -p duckchess-core`.
 5. Installer Inno Setup.
 6. Giao diện đã chạy thử trong màn hình ảo Linux (Xvfb), **chưa thử trên Windows/macOS thật**. Việc tính vùng cửa sổ app theo DPI trên Windows và macOS chưa được kiểm chứng. Trên Wayland không lấy được vị trí cửa sổ nên app sẽ cảnh báo.
 
-## Hạn chế đã biết (giống hệt bản Python — đã so sánh trực tiếp)
+## Kiểm thử nhiều giao diện bàn cờ
+
+`cargo run --release --example theme_check -- <thư mục theme>`: 11 giao diện tổng hợp (nâu Lichess, xanh Chess.com, xanh dương, tím, xám, tương phản cao, nền tối, vân gỗ nhiễu, 2 bộ quân màu khác, bộ quân bóng phẳng) × 6 phép thử (hiệu chỉnh, đọc 2 nước, đọc thế giữa ván, góc nhìn Đen, dò bàn trong ảnh màn hình 1920×1080, theo dõi trực tiếp tự hiệu chỉnh) = **66/66 đạt**.
+Lưu ý: đây là ảnh tổng hợp từ cùng bộ SVG quân của dự án, **không thay thế** việc thử trên trang cờ thật (Chess.com, Lichess…) với bộ quân thật của từng trang.
+
+### Giao diện thật do người dùng cung cấp (2 ảnh Chess.com)
+
+`tests/user_themes.rs`: bộ quân giả tưởng nền xanh có vân nứt và bộ xanh dương – trắng. Cả hai: dò bàn, nhận ra thế khai cuộc, tự hiệu chỉnh (tin cậy 1.00), bám e2e4 e7e5 rồi d2d4 trên ảnh màn hình 1920×1080 nền tối và nền sáng, và đổi giao diện giữa chừng (phát hiện ván mới). **Hạn chế:** chỉ có thế khai cuộc thật; các thế sau nước đi được tạo bằng cách hoán đổi ô trong chính ảnh, nên chưa có ô tô sáng nước cuối và chưa có góc nhìn Đen thật của hai giao diện này.
+
+## Cải tiến so với Python (khác biệt có chủ ý)
+
+`locate_board` bản gốc có thể lệch đúng một hàng ô khi bàn cờ nằm trên nền trang sáng (8/11 theme tổng hợp lệch; Rust trước khi sửa cho kết quả y hệt Python). Đã thêm `refine_shift`: nếu một cạnh ngoài không còn xen kẽ sáng–tối (đang phủ lên nền trang), dịch vùng ±1 ô. Không làm hỏng các ảnh thật (45 test vẫn pass).
+
+## Hạn chế đã biết (đã so sánh trực tiếp với Python)
 
 `locate_board` có thể lệch đúng một hàng ô khi bàn nhỏ (~550 px) nằm trên nền phẳng một màu (ảnh tổng hợp). Bản Python gốc cho cùng kết quả (959,188 thay vì 960,120). Với bàn ≥ 800 px, kể cả màn hình 4K, vùng dò đúng. Trên trang web thật (nền có nội dung) ít gặp hơn.
 

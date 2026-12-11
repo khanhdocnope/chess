@@ -339,7 +339,90 @@ pub fn locate_board(img: &Img) -> Option<BoardRegion> {
     {
         return Some(BoardRegion { left: 0, top: 0, size: ow.min(oh) as usize, score: raw_conf });
     }
-    Some(BoardRegion { left: pl, top: pt, size: ps, score: raw_conf })
+    let (rl, rt) = refine_shift(img, pl, pt, ps);
+    Some(BoardRegion { left: rl, top: rt, size: ps, score: raw_conf })
+}
+
+/// Màu nền của 64 ô: trung vị bốn mảng ở góc mỗi ô (ít bị quân cờ che); `None` nếu vượt ra ngoài ảnh.
+fn cell_means(img: &Img, left: i64, top: i64, size: i64) -> Option<Vec<[f32; 3]>> {
+    if left < 0 || top < 0 || left + size > img.w as i64 || top + size > img.h as i64 || size < 64 {
+        return None;
+    }
+    let cell = size as f64 / 8.0;
+    let patch = ((cell * 0.18).round() as usize).max(3);
+    let inset = ((cell * 0.05).round() as usize).max(1);
+    let mut out = Vec::with_capacity(64);
+    for row in 0..8usize {
+        for col in 0..8usize {
+            let cx = (left as f64 + col as f64 * cell).round() as usize;
+            let cy = (top as f64 + row as f64 * cell).round() as usize;
+            let cw = ((left as f64 + (col + 1) as f64 * cell).round() as usize).saturating_sub(cx);
+            let ch = ((top as f64 + (row + 1) as f64 * cell).round() as usize).saturating_sub(cy);
+            let corners = [
+                (cx + inset, cy + inset),
+                (cx + cw.saturating_sub(inset + patch), cy + inset),
+                (cx + inset, cy + ch.saturating_sub(inset + patch)),
+                (cx + cw.saturating_sub(inset + patch), cy + ch.saturating_sub(inset + patch)),
+            ];
+            let mut means = [[0f32; 3]; 4];
+            for (i, (px, py)) in corners.iter().enumerate() {
+                let (mut acc, mut n) = ([0f64; 3], 0f64);
+                for y in *py..(*py + patch).min(img.h) {
+                    for x in *px..(*px + patch).min(img.w) {
+                        let p = img.at(x, y);
+                        for k in 0..3 { acc[k] += p[k] as f64; }
+                        n += 1.0;
+                    }
+                }
+                let n = n.max(1.0);
+                means[i] = [(acc[0] / n) as f32, (acc[1] / n) as f32, (acc[2] / n) as f32];
+            }
+            let mut c = [0f32; 3];
+            for k in 0..3 {
+                c[k] = median(&means.iter().map(|m| m[k]).collect::<Vec<_>>());
+            }
+            out.push(c);
+        }
+    }
+    Some(out)
+}
+
+fn line_alternation(c: &[[f32; 3]], idx: [usize; 8]) -> f32 {
+    (0..7).map(|i| n3(c[idx[i]], c[idx[i + 1]])).sum::<f32>() / 7.0
+}
+
+/// Tỉ lệ độ xen kẽ sáng–tối của cạnh yếu nhất so với phần giữa bàn; cạnh là nền trang → tỉ lệ ≈ 0.
+fn border_ratio(c: &[[f32; 3]]) -> f32 {
+    let row = |r: usize| line_alternation(c, std::array::from_fn(|i| r * 8 + i));
+    let col = |k: usize| line_alternation(c, std::array::from_fn(|i| i * 8 + k));
+    let border = row(0).min(row(7)).min(col(0)).min(col(7));
+    let mut inner: Vec<f32> = (1..7).map(row).chain((1..7).map(col)).collect();
+    inner.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    let interior = (inner[5] + inner[6]) / 2.0;
+    border / (interior + 1.0)
+}
+
+/// Bàn cờ xen kẽ nên cửa sổ trượt một ô vẫn "giống bàn cờ". Nếu một cạnh ngoài không còn xen kẽ
+/// (đang phủ lên nền trang), thử dịch ±1 ô để cả bốn cạnh đều xen kẽ.
+fn refine_shift(img: &Img, left: usize, top: usize, size: usize) -> (usize, usize) {
+    let (l, t, s) = (left as i64, top as i64, size as i64);
+    let Some(cur) = cell_means(img, l, t, s) else { return (left, top) };
+    let cur_ratio = border_ratio(&cur);
+    if cur_ratio >= 0.25 {
+        return (left, top);
+    }
+    let cell = (s as f64 / 8.0).round() as i64;
+    let mut best = (cur_ratio, l, t);
+    for dy in -1..=1i64 {
+        for dx in -1..=1i64 {
+            if dx == 0 && dy == 0 { continue; }
+            if let Some(c) = cell_means(img, l + dx * cell, t + dy * cell, s) {
+                let r = border_ratio(&c);
+                if r > best.0 { best = (r, l + dx * cell, t + dy * cell); }
+            }
+        }
+    }
+    if best.0 >= 0.35 && best.0 > cur_ratio + 0.2 { (best.1 as usize, best.2 as usize) } else { (left, top) }
 }
 
 /// Cắt viền tối (dùng chung với vision.rs).
