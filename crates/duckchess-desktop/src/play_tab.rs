@@ -144,10 +144,9 @@ impl PlayTab {
                 });
             } else if ui.button(if self.paused { "▶" } else { "⏸" }).clicked() { self.paused = !self.paused; }
             if ui.button("Ván mới").clicked() { let f = self.start_fen.clone(); self.new_game(&f); }
-            if ui.button("Lật bàn").clicked() { self.flipped = !self.flipped; }
+            if ui.button("⇅ Lật bàn").clicked() { self.flipped = !self.flipped; }
             ui.checkbox(&mut self.show_suggestions, "Gợi ý");
         });
-        ui.collapsing("Khai cuộc & nạp thế (FEN/PGN)", |ui| {
         ui.horizontal(|ui| {
             ui.label("Khai cuộc máy (Trắng/Đen):");
             egui::ComboBox::from_id_salt("ow").width(200.0).selected_text(openings().white[self.opening_white].0.clone()).show_ui(ui, |ui| {
@@ -162,15 +161,11 @@ impl PlayTab {
             if ui.button("Tải FEN").clicked() { let f = self.fen_input.trim().to_string(); self.new_game(&f); }
             if ui.button("Sao chép PGN").clicked() { ui.ctx().copy_text(self.game.pgn()); self.status = "Đã sao chép PGN.".into(); }
         });
-        });
         ui.separator();
-        let avail = ui.available_size();
-        let board_size = (avail.x - 380.0).min(avail.y - 24.0).clamp(320.0, 1200.0);
         ui.horizontal_top(|ui| {
             let (mut cp, mut mate) = (None, None);
             if let Some(a) = &self.analysis { if let Some(e) = &a.evaluation { if e.kind == "mate" { mate = Some(e.value) } else { cp = Some(e.value) } } }
-            ui.add_space(8.0);
-            board::eval_bar(ui, board_size, cp, mate);
+            board::eval_bar(ui, 480.0, cp, mate);
             let mut arrows = vec![];
             if self.show_suggestions && !self.engine_turn() {
                 if let Some(a) = &self.analysis {
@@ -190,7 +185,7 @@ impl PlayTab {
             }
             let targets = self.selected.map(|s| board::legal_targets(&self.pos, s)).unwrap_or_default();
             let view = BoardView { selected: self.selected, targets: &targets, last_move: self.last_move, arrows: &arrows, check_square: board::king_in_check(&self.pos) };
-            if let Some(sq) = board::draw(ui, &self.pos, self.flipped, board_size, &view) {
+            if let Some(sq) = board::draw(ui, &self.pos, self.flipped, 480.0, &view) {
                 if !self.engine_turn() && self.over().is_none() {
                     if let Some(from) = self.selected {
                         if let Some(m) = board::find_move(&self.pos, from, sq, None) { self.do_move(&m); self.analyzer.cancel(); }
@@ -199,45 +194,27 @@ impl PlayTab {
                 }
             }
             ui.vertical(|ui| {
-                ui.set_width(320.0);
-                crate::ui_common::section(ui, "Trạng thái", |ui| {
-                    ui.label(RichText::new(match self.over() {
-                        Some(r) => format!("Kết thúc: {r}"),
-                        None => format!("Lượt: {}", if self.pos.turn() == Color::White { "Trắng" } else { "Đen" }),
-                    }).strong().size(15.0));
-                    if !self.status.is_empty() { ui.label(RichText::new(&self.status).weak()); }
-                });
-                crate::ui_common::section(ui, "Gợi ý", |ui| {
-                    if self.engine_turn() {
-                        ui.label(RichText::new("Máy đang nghĩ…").weak());
-                    } else if !self.show_suggestions {
-                        ui.label(RichText::new("Đang tắt gợi ý.").weak());
-                    } else {
-                        match &self.analysis {
-                            Some(a) => {
-                                if let Some(e) = &a.evaluation { ui.label(RichText::new(format!("Đánh giá: {} (độ sâu {})", board::eval_text(&e.kind, e.value), a.depth.unwrap_or(0))).weak()); }
-                                for s in &a.suggestions {
-                                    let (tag, col) = match s.category.as_str() {
-                                        "brilliant" => ("Thiên tài", crate::ui_common::BRILLIANT),
-                                        "best" => ("Tốt nhất", crate::ui_common::GOOD),
-                                        _ => ("Khá", crate::ui_common::MUTED),
-                                    };
-                                    let main = s.san.clone().unwrap_or_else(|| s.mv.clone());
-                                    let detail = s.reason.as_ref().map(|r| format!("— {r}")).unwrap_or_default();
-                                    crate::ui_common::suggestion_row(ui, tag, &main, &detail, col);
-                                }
-                            }
-                            None => { ui.label(RichText::new("Chưa có gợi ý — đang chờ phân tích…").weak()); }
+                ui.set_width(300.0);
+                ui.label(RichText::new(match self.over() {
+                    Some(r) => format!("Kết thúc: {r}"),
+                    None => format!("Lượt: {}", if self.pos.turn() == Color::White { "Trắng" } else { "Đen" }),
+                }).strong());
+                if let Some(a) = &self.analysis {
+                    if let Some(e) = &a.evaluation { ui.label(format!("Đánh giá: {} (độ sâu {})", board::eval_text(&e.kind, e.value), a.depth.unwrap_or(0))); }
+                    if self.show_suggestions && !self.engine_turn() {
+                        for s in &a.suggestions {
+                            let tag = match s.category.as_str() { "brilliant" => "!! Thiên tài", "best" => "★ Tốt nhất", _ => "• Khá" };
+                            ui.label(format!("{tag}: {}{}", s.san.clone().unwrap_or_else(|| s.mv.clone()), s.reason.as_ref().map(|r| format!(" — {r}")).unwrap_or_default()));
                         }
                     }
+                }
+                ui.separator();
+                egui::ScrollArea::vertical().max_height(330.0).show(ui, |ui| {
+                    for (i, pair) in self.sans.chunks(2).enumerate() {
+                        ui.label(format!("{}. {} {}", i + 1, pair[0], pair.get(1).cloned().unwrap_or_default()));
+                    }
                 });
-                crate::ui_common::section(ui, "Biên bản nước đi", |ui| {
-                    egui::ScrollArea::vertical().max_height(330.0).show(ui, |ui| {
-                        for (i, pair) in self.sans.chunks(2).enumerate() {
-                            ui.label(format!("{}. {} {}", i + 1, pair[0], pair.get(1).cloned().unwrap_or_default()));
-                        }
-                    });
-                });
+                if !self.status.is_empty() { ui.label(&self.status); }
             });
         });
     }

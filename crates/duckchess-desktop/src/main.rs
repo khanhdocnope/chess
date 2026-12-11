@@ -1,12 +1,11 @@
-#![windows_subsystem = "windows"]
 //! duckchess (Rust): trợ lý phân tích cờ vua, chơi từ ảnh chụp và luyện chiến thuật.
 
 mod board;
 mod engine_bridge;
+mod float_board;
 mod live_tab;
 mod play_tab;
 mod tactics_tab;
-mod ui_common;
 
 use std::sync::mpsc::{channel, Receiver};
 use std::sync::Arc;
@@ -15,7 +14,7 @@ use duckchess_core::config::Settings;
 use duckchess_core::engine::StockfishService;
 use duckchess_core::stockfish_install as sfi;
 use duckchess_core::updater::{UpdateChecker, UpdateEvent};
-use eframe::egui::{self, Color32};
+use eframe::egui;
 
 use engine_bridge::Analyzer;
 
@@ -43,76 +42,11 @@ enum SfMsg {
     Finished(Result<(), String>),
 }
 
-/// Theme tối ấm: nền than nâu, nhấn hổ phách, nhịp khoảng cách thống nhất cho cả app.
-fn apply_theme(ctx: &egui::Context) {
-    let mut visuals = egui::Visuals::dark();
-    let panel = Color32::from_rgb(0x21, 0x1D, 0x19);
-    let card = Color32::from_rgb(0x2B, 0x26, 0x20);
-    let text = Color32::from_rgb(0xED, 0xE6, 0xDA);
-    let muted = Color32::from_rgb(0xA7, 0x9B, 0x8A);
-    visuals.panel_fill = panel;
-    visuals.window_fill = card;
-    visuals.extreme_bg_color = Color32::from_rgb(0x17, 0x14, 0x11);
-    visuals.faint_bg_color = card;
-    visuals.hyperlink_color = ui_common::ACCENT;
-    visuals.selection.bg_fill = Color32::from_rgba_unmultiplied(0xD9, 0xA4, 0x41, 90);
-    visuals.selection.stroke.color = ui_common::ACCENT;
-    visuals.widgets.noninteractive.bg_fill = panel;
-    visuals.widgets.noninteractive.fg_stroke.color = muted;
-    visuals.widgets.inactive.bg_fill = Color32::from_rgb(0x37, 0x31, 0x28);
-    visuals.widgets.inactive.fg_stroke.color = text;
-    visuals.widgets.hovered.bg_fill = Color32::from_rgb(0x45, 0x3C, 0x32);
-    visuals.widgets.hovered.fg_stroke.color = text;
-    visuals.widgets.active.bg_fill = ui_common::ACCENT;
-    visuals.widgets.active.fg_stroke.color = panel;
-    visuals.widgets.open.bg_fill = Color32::from_rgb(0x45, 0x3C, 0x32);
-    visuals.widgets.open.fg_stroke.color = text;
-
-    let mut style = egui::Style::default();
-    style.visuals = visuals;
-    style.spacing.item_spacing = egui::vec2(8.0, 6.0);
-    style.spacing.button_padding = egui::vec2(10.0, 5.0);
-    ctx.set_style(style);
-}
-
-fn load_vi_fonts(ctx: &egui::Context) {
-    // Font mặc định của egui thiếu nhiều dấu tiếng Việt (ữ, ộ, ể...) nên hiện thành ô vuông.
-    // Ưu tiên font hệ thống có đầy đủ dấu; font mặc định vẫn giữ làm dự phòng cho ký hiệu.
-    let candidates = [
-        ("segoeui", r"C:\Windows\Fonts\segoeui.ttf"),
-        ("arial", r"C:\Windows\Fonts\arial.ttf"),
-        ("tahoma", r"C:\Windows\Fonts\tahoma.ttf"),
-    ];
-    let mut fonts = egui::FontDefinitions::default();
-    let mut loaded = false;
-    // Chèn ngược thứ tự để Segoe UI (nếu có) đứng đầu danh sách ưu tiên.
-    for &(name, path) in candidates.iter().rev() {
-        if let Ok(bytes) = std::fs::read(path) {
-            fonts
-                .font_data
-                .insert(name.to_string(), egui::FontData::from_owned(bytes));
-            fonts
-                .families
-                .entry(egui::FontFamily::Proportional)
-                .or_default()
-                .insert(0, name.to_string());
-            fonts
-                .families
-                .entry(egui::FontFamily::Monospace)
-                .or_default()
-                .insert(0, name.to_string());
-            loaded = true;
-        }
-    }
-    if loaded {
-        ctx.set_fonts(fonts);
-    }
-}
-
 impl DuckChess {
     fn new(cc: &eframe::CreationContext<'_>) -> Self {
-        load_vi_fonts(&cc.egui_ctx);
         egui_extras::install_image_loaders(&cc.egui_ctx);
+        install_fonts(&cc.egui_ctx);
+        apply_style(&cc.egui_ctx);
         for (uri, bytes) in board::piece_bytes() {
             cc.egui_ctx.include_bytes(uri, bytes);
         }
@@ -172,8 +106,6 @@ impl DuckChess {
 
 impl eframe::App for DuckChess {
     fn update(&mut self, ctx: &egui::Context, _f: &mut eframe::Frame) {
-        // Ép theme tối ấm mỗi frame để không bị theme hệ thống ghi đè.
-        apply_theme(ctx);
         while let Ok(ev) = self.update_rx.try_recv() {
             match ev {
                 UpdateEvent::Available(info, _) => self.update_msg = Some(format!("Có phiên bản mới {} — {}", info.latest_version, info.release_url)),
@@ -182,30 +114,38 @@ impl eframe::App for DuckChess {
                 _ => {}
             }
         }
-        egui::TopBottomPanel::top("tabs").show(ctx, |ui| {
+        egui::TopBottomPanel::top("tabs").frame(egui::Frame::none().fill(egui::Color32::from_rgb(20, 21, 26)).inner_margin(egui::Margin::symmetric(16.0, 10.0))).show(ctx, |ui| {
             ui.horizontal(|ui| {
-                ui.selectable_value(&mut self.tab, Tab::Live, "1. Theo dõi trực tiếp");
-                ui.selectable_value(&mut self.tab, Tab::Play, "2. Chơi");
-                ui.selectable_value(&mut self.tab, Tab::Tactics, "3. Học & Chiến thuật");
-                if ui.small_button("Kiểm tra cập nhật").clicked() { self.checker.check_async(true); }
+                ui.add(egui::Image::new(egui::include_image!("../assets/duckchess-logo.png")).max_height(30.0));
+                ui.label(egui::RichText::new("duckchess").heading().strong());
+                ui.add_space(16.0);
+                for (t, label) in [(Tab::Live, "🖥  Theo dõi trực tiếp"), (Tab::Play, "♟  Chơi"), (Tab::Tactics, "🎓  Học & Chiến thuật")] {
+                    let selected = self.tab == t;
+                    let text = egui::RichText::new(label).strong().color(if selected { egui::Color32::from_rgb(255, 196, 61) } else { egui::Color32::from_gray(190) });
+                    if ui.add(egui::Button::new(text).fill(if selected { egui::Color32::from_rgb(48, 52, 62) } else { egui::Color32::TRANSPARENT })).clicked() { self.tab = t; }
+                }
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    if ui.small_button("Kiểm tra cập nhật").clicked() { self.checker.check_async(true); }
+                    if let Some(m) = &self.update_msg { ui.label(egui::RichText::new(m).small().color(egui::Color32::from_rgb(255, 196, 61))); }
+                });
             });
-            ui.separator();
             self.pump_install();
             let available = self.analyzer.engine.available();
             let managed = sfi::is_installed();
             ui.horizontal(|ui| {
                 if let Some((r, t)) = self.sf_progress {
                     let frac = t.map(|t| r as f32 / t.max(1) as f32).unwrap_or(0.0);
-                    ui.add(egui::ProgressBar::new(frac).desired_width(240.0).text(format!("Đang tải Stockfish… {:.1} MB", r as f64 / 1_048_576.0)));
+                    ui.add(egui::ProgressBar::new(frac).desired_width(260.0).text(format!("Đang tải Stockfish… {:.1} MB", r as f64 / 1_048_576.0)));
                 } else if self.sf_rx.is_some() {
                     ui.spinner();
                     ui.label(&self.sf_status);
                 } else if !available {
-                    ui.colored_label(egui::Color32::LIGHT_RED, "Chưa có Stockfish.");
-                    if ui.button("Tải Stockfish").clicked() { self.start_install(ctx); }
+                    ui.colored_label(egui::Color32::from_rgb(240, 120, 110), "● Chưa có Stockfish");
+                    if ui.button("⬇ Tải Stockfish").clicked() { self.start_install(ctx); }
                 } else {
                     let p = self.analyzer.engine.path().map(|p| p.display().to_string()).unwrap_or_default();
-                    ui.label(format!("Stockfish: {p}"));
+                    ui.colored_label(egui::Color32::from_rgb(90, 210, 130), "● Stockfish sẵn sàng");
+                    ui.weak(egui::RichText::new(p).small());
                     if managed {
                         if self.confirm_delete {
                             if ui.button("Xác nhận xoá").clicked() {
@@ -216,16 +156,13 @@ impl eframe::App for DuckChess {
                                 self.confirm_delete = false;
                             }
                             if ui.button("Huỷ").clicked() { self.confirm_delete = false; }
-                        } else if ui.button("Xóa Stockfish").clicked() { self.confirm_delete = true; }
-                    } else {
-                        ui.weak("(Stockfish ngoài ứng dụng — không xoá từ đây)");
+                        } else if ui.small_button("🗑 Xóa Stockfish").clicked() { self.confirm_delete = true; }
                     }
                 }
                 if !self.sf_status.is_empty() && self.sf_rx.is_none() { ui.label(&self.sf_status); }
             });
-            if let Some(m) = &self.update_msg { ui.label(m); }
         });
-        egui::CentralPanel::default().show(ctx, |ui| match self.tab {
+        egui::CentralPanel::default().frame(egui::Frame::none().fill(egui::Color32::from_rgb(24, 26, 31)).inner_margin(egui::Margin::same(16.0))).show(ctx, |ui| match self.tab {
             Tab::Live => self.live.ui(ui),
             Tab::Play => self.play.ui(ui),
             Tab::Tactics => self.tactics.ui(ui),
@@ -237,6 +174,50 @@ impl eframe::App for DuckChess {
         self.checker.close();
         self.analyzer.engine.close();
     }
+}
+
+/// Font mặc định của egui thiếu nhiều dấu tiếng Việt; thêm DejaVu Sans làm font dự phòng.
+fn install_fonts(ctx: &egui::Context) {
+    let mut fonts = egui::FontDefinitions::default();
+    fonts.font_data.insert("dejavu".into(), egui::FontData::from_static(include_bytes!("../assets/DejaVuSans.ttf")));
+    fonts.font_data.insert("dejavu-bold".into(), egui::FontData::from_static(include_bytes!("../assets/DejaVuSans-Bold.ttf")));
+    for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
+        let list = fonts.families.entry(family).or_default();
+        list.push("dejavu".into());
+        list.push("dejavu-bold".into());
+    }
+    ctx.set_fonts(fonts);
+}
+
+fn apply_style(ctx: &egui::Context) {
+    use egui::{Color32, FontFamily, FontId, Rounding, Stroke, TextStyle};
+    let mut v = egui::Visuals::dark();
+    let bg = Color32::from_rgb(24, 26, 31);
+    let panel = Color32::from_rgb(31, 34, 41);
+    let accent = Color32::from_rgb(255, 196, 61);
+    v.panel_fill = bg;
+    v.window_fill = panel;
+    v.extreme_bg_color = Color32::from_rgb(18, 19, 23);
+    v.selection.bg_fill = Color32::from_rgb(66, 92, 150);
+    v.hyperlink_color = accent;
+    v.widgets.noninteractive.bg_stroke = Stroke::new(1.0, Color32::from_rgb(52, 56, 66));
+    v.widgets.inactive.bg_fill = Color32::from_rgb(45, 49, 59);
+    v.widgets.inactive.weak_bg_fill = Color32::from_rgb(45, 49, 59);
+    v.widgets.hovered.bg_fill = Color32::from_rgb(64, 70, 84);
+    v.widgets.hovered.weak_bg_fill = Color32::from_rgb(64, 70, 84);
+    v.widgets.active.bg_fill = accent.gamma_multiply(0.8);
+    for w in [&mut v.widgets.inactive, &mut v.widgets.hovered, &mut v.widgets.active, &mut v.widgets.open] {
+        w.rounding = Rounding::same(8.0);
+    }
+    v.window_rounding = Rounding::same(12.0);
+    ctx.set_visuals(v);
+    ctx.style_mut(|s| {
+        s.spacing.item_spacing = egui::vec2(10.0, 8.0);
+        s.spacing.button_padding = egui::vec2(12.0, 6.0);
+        s.text_styles.insert(TextStyle::Heading, FontId::new(20.0, FontFamily::Proportional));
+        s.text_styles.insert(TextStyle::Body, FontId::new(14.5, FontFamily::Proportional));
+        s.text_styles.insert(TextStyle::Button, FontId::new(14.5, FontFamily::Proportional));
+    });
 }
 
 fn main() -> eframe::Result<()> {

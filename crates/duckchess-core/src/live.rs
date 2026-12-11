@@ -55,6 +55,46 @@ impl LiveStep {
     }
 }
 
+/// Hình chữ nhật (điểm ảnh của ảnh chụp) cần che đi trước khi dò bàn cờ, ví dụ cửa sổ của chính app.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct ExclRect {
+    pub x: i64,
+    pub y: i64,
+    pub w: i64,
+    pub h: i64,
+}
+
+/// Ảnh thu nhỏ của màn hình + vùng bàn cờ đang theo dõi (để người dùng kiểm tra app đang nhìn đâu).
+#[derive(Clone)]
+pub struct Preview {
+    pub image: Img,
+    pub screen_size: (usize, usize),
+    pub region: Option<(usize, usize, usize)>,
+    pub excluded: Vec<ExclRect>,
+}
+
+pub type SharedExclusions = Arc<Mutex<Vec<ExclRect>>>;
+pub type SharedPreview = Arc<Mutex<Option<Preview>>>;
+
+fn mask_exclusions(screen: &Img, rects: &[ExclRect]) -> Option<Img> {
+    if rects.is_empty() {
+        return None;
+    }
+    let mut out = screen.clone();
+    for r in rects {
+        let x0 = r.x.clamp(0, screen.w as i64) as usize;
+        let y0 = r.y.clamp(0, screen.h as i64) as usize;
+        let x1 = (r.x + r.w).clamp(0, screen.w as i64) as usize;
+        let y1 = (r.y + r.h).clamp(0, screen.h as i64) as usize;
+        for y in y0..y1 {
+            for x in x0..x1 {
+                out.px[y * screen.w + x] = [40, 40, 40];
+            }
+        }
+    }
+    Some(out)
+}
+
 pub struct LiveEngine {
     pub recognizer: TemplateRecognizer,
     pub game: Arc<GameState>,
@@ -66,6 +106,8 @@ pub struct LiveEngine {
     pub stable_frames: u32,
     pub stable_threshold: f64,
     pub min_confidence: f64,
+    pub exclusions: SharedExclusions,
+    pub preview: SharedPreview,
 }
 
 fn gray96(img: &Img) -> Vec<f32> {
@@ -105,7 +147,7 @@ fn frames_stable(a: &[f32], b: &[f32], threshold: f64) -> bool {
 
 impl LiveEngine {
     pub fn new(recognizer: TemplateRecognizer, game: Arc<GameState>, stable_frames: u32, stable_threshold: f64, min_confidence: f64) -> Self {
-        Self { recognizer, game, region: None, prev_gray: None, stable: 0, last_processed: None, reject_streak: 0, stable_frames, stable_threshold, min_confidence }
+        Self { recognizer, game, region: None, prev_gray: None, stable: 0, last_processed: None, reject_streak: 0, stable_frames, stable_threshold, min_confidence, exclusions: Arc::new(Mutex::new(vec![])), preview: Arc::new(Mutex::new(None)) }
     }
 
     pub fn region(&self) -> Option<BoardRegion> {
@@ -137,6 +179,22 @@ impl LiveEngine {
 
     /// Xử lý một ảnh chụp màn hình (hoặc một vùng đã cắt).
     pub fn step(&mut self, screen: &Img) -> LiveStep {
+        let rects = self.exclusions.lock().unwrap().clone();
+        let masked = mask_exclusions(screen, &rects);
+        let screen: &Img = masked.as_ref().unwrap_or(screen);
+        let step = self.step_inner(screen);
+        self.store_preview(screen, step.region, rects);
+        step
+    }
+
+    fn store_preview(&self, screen: &Img, region: Option<(usize, usize, usize)>, excluded: Vec<ExclRect>) {
+        let scale = (360.0 / screen.w.max(1) as f64).min(1.0);
+        let (w, h) = (((screen.w as f64 * scale) as usize).max(1), ((screen.h as f64 * scale) as usize).max(1));
+        let image = crate::imgops::resize_img(screen, w, h);
+        *self.preview.lock().unwrap() = Some(Preview { image, screen_size: (screen.w, screen.h), region, excluded });
+    }
+
+    fn step_inner(&mut self, screen: &Img) -> LiveStep {
         let Some(region) = self.ensure_region(screen) else {
             self.prev_gray = None;
             return LiveStep::new(LiveStatus::NoBoard).detail("Chưa tìm thấy bàn cờ trên màn hình");

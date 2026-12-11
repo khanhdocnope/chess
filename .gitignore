@@ -5,14 +5,3 @@ frontend/dist/
 tools/stockfish/
 .env
 *.log
-
-# Upstream Python source extracted for reference (not part of the Rust app)
-/_src/
-__pycache__/
-*.pyc
-
-# Editor / OS
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db

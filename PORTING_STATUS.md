@@ -27,7 +27,12 @@ Kiểm chứng: `cargo test --release -p duckchess-core` (44 test, pass) + chạ
 | Vòng theo dõi: ổn định khung, tự hiệu chỉnh, ván mới, resync, sửa lượt theo ô tô sáng | `core/live.rs` | chuỗi ảnh thật (3 test) |
 | Chụp màn hình (feature `capture`, crate `xcap`) | `core/capture.rs`, tab Theo dõi | **biên dịch được; chưa chạy thật (sandbox không có màn hình)** |
 
-Tổng cộng 44 test pass: `cargo test --release -p duckchess-core`.
+| Bỏ qua cửa sổ của chính app khi quét (che vùng cửa sổ + khung xem trước màn hình: xanh = bàn đang theo dõi, đỏ = vùng bị bỏ qua) | `core/live.rs` (`ExclRect`, `Preview`), tab Theo dõi | test bàn cờ mồi + chạy app thật trong Xvfb với 2 bàn cờ |
+| Giao diện: theme tối, font DejaVu dự phòng cho tiếng Việt có dấu, sửa bố cục danh sách puzzle | `desktop/main.rs`, `tactics_tab.rs` | chạy app thật trong Xvfb và chụp ảnh 3 tab |
+
+| Bảng cờ chỉ dẫn nổi (cửa sổ phụ luôn trên cùng: bàn cờ, mũi tên gợi ý, đánh giá, danh sách nước; tự bị loại khỏi vùng quét) | `desktop/float_board.rs` | chạy app thật trong Xvfb + openbox: cả hai cửa sổ đều hiện khung đỏ trong ảnh xem trước |
+
+Tổng cộng 45 test pass: `cargo test --release -p duckchess-core`.
 
 ## CHƯA chuyển
 
@@ -36,7 +41,11 @@ Tổng cộng 44 test pass: `cargo test --release -p duckchess-core`.
 3. Tab Chơi: premove, âm thanh nước đi, dán ảnh Ctrl+V, chọn quân phong cấp.
 4. `/api/capture/local/*` trong server (trả 501; chức năng nằm trong app desktop).
 5. Installer Inno Setup.
-6. **Giao diện desktop và chụp màn hình chưa được chạy thử trên máy thật** — cần thử trên Windows.
+6. Giao diện đã chạy thử trong màn hình ảo Linux (Xvfb), **chưa thử trên Windows/macOS thật**. Việc tính vùng cửa sổ app theo DPI trên Windows và macOS chưa được kiểm chứng. Trên Wayland không lấy được vị trí cửa sổ nên app sẽ cảnh báo.
+
+## Hạn chế đã biết (giống hệt bản Python — đã so sánh trực tiếp)
+
+`locate_board` có thể lệch đúng một hàng ô khi bàn nhỏ (~550 px) nằm trên nền phẳng một màu (ảnh tổng hợp). Bản Python gốc cho cùng kết quả (959,188 thay vì 960,120). Với bàn ≥ 800 px, kể cả màn hình 4K, vùng dò đúng. Trên trang web thật (nền có nội dung) ít gặp hơn.
 
 ## Khác biệt có chủ ý
 

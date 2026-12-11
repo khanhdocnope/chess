@@ -12,13 +12,14 @@ use duckchess_core::config::{app_data_dir, Settings};
 use duckchess_core::engine::Analysis;
 use duckchess_core::game::GameState;
 use duckchess_core::imgops::Img;
-use duckchess_core::live::{LiveEngine, LiveRunner, LiveStatus, LiveStep};
+use duckchess_core::live::{ExclRect, LiveEngine, LiveRunner, LiveStatus, LiveStep, SharedExclusions, SharedPreview};
 use duckchess_core::vision::{Orientation, TemplateRecognizer};
 use eframe::egui::{self, Color32, RichText};
 use shakmaty::Chess;
 
 use crate::board::{self, Arrow, BoardView};
 use crate::engine_bridge::Analyzer;
+use crate::float_board::{self, FloatShared};
 
 pub struct LiveTab {
     analyzer: Arc<Analyzer>,
@@ -36,6 +37,13 @@ pub struct LiveTab {
     pending: Option<(String, Receiver<Result<Analysis, String>>)>,
     last_fen: String,
     interval_ms: u64,
+    exclusions: SharedExclusions,
+    preview: SharedPreview,
+    exclude_self: bool,
+    texture: Option<egui::TextureHandle>,
+    self_rect_known: bool,
+    float_on: bool,
+    float: float_board::Shared,
 }
 
 fn describe(step: &LiveStep) -> String {
@@ -68,13 +76,14 @@ impl LiveTab {
         let recognizer = TemplateRecognizer::new(&cal).unwrap_or_else(|_| TemplateRecognizer::new(&cal.with_extension("new")).unwrap());
         let game = Arc::new(GameState::new());
         let engine = Arc::new(Mutex::new(LiveEngine::new(recognizer, game.clone(), settings.stable_frames, settings.stable_threshold, settings.min_recognition_confidence)));
+        let (exclusions, preview) = { let e = engine.lock().unwrap(); (e.exclusions.clone(), e.preview.clone()) };
         let monitors = list_monitors().unwrap_or_default();
         let primary = monitors.iter().position(|m| m.primary).unwrap_or(0);
         Self {
             analyzer, engine, game, runner: None, monitors, monitor_idx: primary, shared_status: Arc::new(Mutex::new(String::new())),
             path_input: String::new(), fen_input: STARTING_FEN.into(), black_view: false,
             status: if capture_supported() { "Mở ván trên màn hình rồi bấm “Bắt đầu theo dõi”.".into() } else { "Bản build này không có chụp màn hình; dùng ảnh lưu sẵn.".into() },
-            analysis: None, pending: None, last_fen: String::new(), interval_ms: 300,
+            analysis: None, pending: None, last_fen: String::new(), interval_ms: 300, exclusions, preview, exclude_self: true, texture: None, self_rect_known: true, float_on: std::env::var("DUCKCHESS_FLOAT").is_ok(), float: Arc::new(Mutex::new(FloatShared::default())),
         }
     }
 
@@ -108,6 +117,106 @@ impl LiveTab {
 
     pub fn shutdown(&mut self) { self.stop_live(); }
 
+    /// Đẩy thế cờ + gợi ý sang bảng nổi rồi (tiếp tục) hiển thị nó.
+    fn sync_float(&mut self, ctx: &egui::Context, pos: &Chess, snap: &duckchess_core::game::GameSnapshot, flipped: bool, last: Option<(shakmaty::Square, shakmaty::Square)>) {
+        {
+            let mut f = self.float.lock().unwrap();
+            if f.close_requested { f.close_requested = false; self.float_on = false; return; }
+            f.pos = pos.clone();
+            f.flipped = flipped;
+            f.last_move = last;
+            f.check_square = board::king_in_check(pos);
+            f.turn_text = format!("Lượt: {} · nước {}", if snap.turn == "white" { "Trắng" } else { "Đen" }, snap.fullmove_number);
+            f.arrows.clear();
+            f.lines.clear();
+            f.cp = None;
+            f.mate = None;
+            f.eval_text.clear();
+            f.status = if self.runner.is_some() { "Đang phân tích…".into() } else { "Bấm “Bắt đầu theo dõi” ở cửa sổ chính".into() };
+            if let Some(a) = &self.analysis {
+                if let Some(e) = &a.evaluation {
+                    if e.kind == "mate" { f.mate = Some(e.value) } else { f.cp = Some(e.value) }
+                    f.eval_text = board::eval_text(&e.kind, e.value);
+                }
+                for (i, s) in a.suggestions.iter().take(3).enumerate() {
+                    if let Some(m) = parse_uci(pos, &s.mv) {
+                        let (from, to) = move_squares(&m);
+                        let (col, tag) = match (s.category.as_str(), i) {
+                            ("brilliant", _) => (Color32::from_rgb(0, 200, 220), "!! "),
+                            (_, 0) => (Color32::from_rgb(40, 200, 80), "★ "),
+                            _ => (Color32::from_rgb(240, 190, 40), "• "),
+                        };
+                        f.arrows.push((from, to, col.gamma_multiply(0.85)));
+                        f.lines.push((format!("{tag}{}", s.san.clone().unwrap_or_else(|| s.mv.clone())), col));
+                    }
+                }
+            }
+        }
+        float_board::show(ctx, self.float.clone());
+    }
+
+    /// Vùng cửa sổ của chính app, đổi sang điểm ảnh của ảnh chụp màn hình để che đi trước khi dò bàn cờ.
+    fn update_self_exclusion(&mut self, ctx: &egui::Context) {
+        let mut rects = vec![];
+        self.self_rect_known = true;
+        if self.exclude_self && self.runner.is_some() {
+            let mut own: Vec<egui::Rect> = vec![];
+            match ctx.input(|i| i.viewport().outer_rect) {
+                Some(r) => own.push(r),
+                None => self.self_rect_known = false,
+            }
+            if self.float_on {
+                if let Some(r) = self.float.lock().unwrap().outer_rect { own.push(r); }
+            }
+            if let Some(m) = self.monitors.get(self.monitor_idx) {
+                let ppp = ctx.pixels_per_point();
+                let k = if cfg!(target_os = "macos") { 1.0 } else { ppp };
+                let scale = self.preview.lock().unwrap().as_ref().map(|p| p.screen_size.0 as f32 / m.width.max(1) as f32).unwrap_or(1.0);
+                let margin = 6.0;
+                for r in own {
+                    rects.push(ExclRect {
+                        x: ((r.min.x * k - m.x as f32) * scale - margin) as i64,
+                        y: ((r.min.y * k - m.y as f32) * scale - margin) as i64,
+                        w: (r.width() * k * scale + 2.0 * margin) as i64,
+                        h: (r.height() * k * scale + 2.0 * margin) as i64,
+                    });
+                }
+            }
+        }
+        *self.exclusions.lock().unwrap() = rects;
+    }
+
+    fn preview_ui(&mut self, ui: &mut egui::Ui) {
+        let Some(p) = self.preview.lock().unwrap().clone() else {
+            ui.weak("Chưa có ảnh xem trước. Bấm “Bắt đầu theo dõi”.");
+            return;
+        };
+        let img = egui::ColorImage::from_rgba_unmultiplied([p.image.w, p.image.h], &p.image.to_rgba());
+        match &mut self.texture {
+            Some(t) => t.set(img, egui::TextureOptions::LINEAR),
+            None => self.texture = Some(ui.ctx().load_texture("live-preview", img, egui::TextureOptions::LINEAR)),
+        }
+        let width = ui.available_width().min(340.0);
+        let height = width * p.image.h as f32 / p.image.w as f32;
+        let (rect, _) = ui.allocate_exact_size(egui::vec2(width, height), egui::Sense::hover());
+        if let Some(t) = &self.texture {
+            ui.painter().image(t.id(), rect, egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)), Color32::WHITE);
+        }
+        let k = width / p.screen_size.0 as f32;
+        let to_rect = |x: f32, y: f32, w: f32, h: f32| egui::Rect::from_min_size(rect.min + egui::vec2(x * k, y * k), egui::vec2(w * k, h * k));
+        for e in &p.excluded {
+            let r = to_rect(e.x as f32, e.y as f32, e.w as f32, e.h as f32).intersect(rect);
+            ui.painter().rect_stroke(r, 2.0, egui::Stroke::new(1.5, Color32::from_rgb(235, 90, 90)));
+        }
+        if let Some((x, y, s)) = p.region {
+            ui.painter().rect_stroke(to_rect(x as f32, y as f32, s as f32, s as f32), 1.0, egui::Stroke::new(2.5, Color32::from_rgb(70, 220, 120)));
+        }
+        ui.horizontal(|ui| {
+            ui.colored_label(Color32::from_rgb(70, 220, 120), "■ bàn đang theo dõi");
+            ui.colored_label(Color32::from_rgb(235, 90, 90), "■ vùng app (bỏ qua)");
+        });
+    }
+
     pub fn ui(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         if let Some((fen, rx)) = &self.pending {
@@ -122,7 +231,6 @@ impl LiveTab {
 
         ui.horizontal(|ui| {
             if capture_supported() {
-                ui.label("Màn hình:");
                 let selected = self.monitors.get(self.monitor_idx).map(|m| format!("{} ({}×{})", m.name, m.width, m.height)).unwrap_or_else(|| "Không có màn hình".into());
                 egui::ComboBox::from_id_salt("mon").selected_text(selected).show_ui(ui, |ui| {
                     for (i, m) in self.monitors.iter().enumerate() {
@@ -130,8 +238,8 @@ impl LiveTab {
                     }
                 });
                 if self.runner.is_none() {
-                    if ui.button("Bắt đầu theo dõi").clicked() { self.start_live(&ctx); }
-                } else if ui.button("Dừng theo dõi").clicked() { self.stop_live(); }
+                    if ui.button("▶ Bắt đầu theo dõi").clicked() { self.start_live(&ctx); }
+                } else if ui.button("⏹ Dừng").clicked() { self.stop_live(); }
                 ui.add(egui::Slider::new(&mut self.interval_ms, 120..=1000).text("ms/khung"));
                 if ui.button("Ván mới / xoá hiệu chỉnh").clicked() {
                     let _ = self.game.reset(STARTING_FEN);
@@ -140,6 +248,7 @@ impl LiveTab {
                 }
             }
             ui.checkbox(&mut self.black_view, "Lật bàn (góc nhìn Đen)");
+            ui.checkbox(&mut self.float_on, "📌 Bảng chỉ dẫn nổi");
         });
         ui.collapsing("Dùng ảnh lưu sẵn / hiệu chỉnh bằng FEN", |ui| {
             ui.horizontal(|ui| {
@@ -174,18 +283,20 @@ impl LiveTab {
                 }
             });
         });
+        self.update_self_exclusion(&ctx);
+        ui.horizontal(|ui| {
+            ui.checkbox(&mut self.exclude_self, "Bỏ qua cửa sổ duckchess khi quét màn hình");
+            if !self.self_rect_known { ui.colored_label(Color32::from_rgb(240, 180, 60), "⚠ Không xác định được vị trí cửa sổ app — hãy kéo app sang màn hình khác hoặc che bàn cờ của app."); }
+        });
         self.schedule(&ctx);
         ui.separator();
         let pos: Chess = self.game.board_copy();
         let snap = self.game.snapshot();
         let (theme_count, calibrated) = { let e = self.engine.lock().unwrap(); (e.recognizer.theme_count(), e.recognizer.calibrated()) };
-        let avail = ui.available_size();
-        let board_size = (avail.x - 380.0).min(avail.y - 24.0).clamp(320.0, 1200.0);
         ui.horizontal_top(|ui| {
             let (mut cp, mut mate) = (None, None);
             if let Some(a) = &self.analysis { if let Some(e) = &a.evaluation { if e.kind == "mate" { mate = Some(e.value) } else { cp = Some(e.value) } } }
-            ui.add_space(8.0);
-            board::eval_bar(ui, board_size, cp, mate);
+            board::eval_bar(ui, 480.0, cp, mate);
             let mut arrows = vec![];
             if let Some(a) = &self.analysis {
                 for (i, s) in a.suggestions.iter().take(3).enumerate() {
@@ -202,38 +313,25 @@ impl LiveTab {
             });
             let view = BoardView { last_move: last, arrows: &arrows, check_square: board::king_in_check(&pos), ..Default::default() };
             let flipped = self.black_view != (self.engine.lock().unwrap().recognizer.orientation() == Orientation::Black && false);
-            board::draw(ui, &pos, flipped, board_size, &view);
+            board::draw(ui, &pos, flipped, 480.0, &view);
+            if self.float_on { self.sync_float(&ctx, &pos, &snap, flipped, last); }
             ui.vertical(|ui| {
-                ui.set_width(320.0);
-                crate::ui_common::section(ui, "Lượt đi & gợi ý", |ui| {
-                    ui.label(RichText::new(format!("Lượt: {} · nước {}", if snap.turn == "white" { "Trắng" } else { "Đen" }, snap.fullmove_number)).strong().size(15.0));
-                    if let Some(s) = &snap.last_move_san { ui.label(format!("Nước cuối: {s}")); }
-                    if snap.game_over { ui.label(format!("Kết thúc: {}", snap.outcome.clone().unwrap_or_default())); }
-                    match &self.analysis {
-                        Some(a) => {
-                            if let Some(e) = &a.evaluation { ui.label(RichText::new(format!("Đánh giá: {} (độ sâu {})", board::eval_text(&e.kind, e.value), a.depth.unwrap_or(0))).weak()); }
-                            for s in &a.suggestions {
-                                let (tag, col) = match s.category.as_str() {
-                                    "brilliant" => ("Thiên tài", crate::ui_common::BRILLIANT),
-                                    "best" => ("Tốt nhất", crate::ui_common::GOOD),
-                                    _ => ("Khá", crate::ui_common::MUTED),
-                                };
-                                let main = s.san.clone().unwrap_or_else(|| s.mv.clone());
-                                let detail = s.reason.as_ref().map(|r| format!("— {r}")).unwrap_or_default();
-                                crate::ui_common::suggestion_row(ui, tag, &main, &detail, col);
-                            }
-                        }
-                        None => { ui.label(RichText::new("Chưa có gợi ý — đang chờ phân tích…").weak()); }
+                ui.set_width(350.0);
+                ui.label(format!("Lượt: {} · nước {}", if snap.turn == "white" { "Trắng" } else { "Đen" }, snap.fullmove_number));
+                if let Some(s) = &snap.last_move_san { ui.label(format!("Nước cuối: {s}")); }
+                if snap.game_over { ui.label(format!("Kết thúc: {}", snap.outcome.clone().unwrap_or_default())); }
+                if let Some(a) = &self.analysis {
+                    if let Some(e) = &a.evaluation { ui.label(format!("Đánh giá: {} (độ sâu {})", board::eval_text(&e.kind, e.value), a.depth.unwrap_or(0))); }
+                    for s in &a.suggestions {
+                        let tag = match s.category.as_str() { "brilliant" => "!! Thiên tài", "best" => "★ Tốt nhất", _ => "• Khá" };
+                        ui.label(format!("{tag}: {}{}", s.san.clone().unwrap_or_else(|| s.mv.clone()), s.reason.as_ref().map(|r| format!(" — {r}")).unwrap_or_default()));
                     }
-                });
-                crate::ui_common::section(ui, "Nhận diện", |ui| {
-                    if calibrated {
-                        crate::ui_common::pill(ui, &format!("Đã hiệu chỉnh · {theme_count} giao diện đã học"), crate::ui_common::PillTone::Good);
-                    } else {
-                        crate::ui_common::pill(ui, "Chưa hiệu chỉnh", crate::ui_common::PillTone::Warn);
-                        ui.label(RichText::new("Nhập FEN của thế đang hiển thị ở mục ảnh lưu sẵn để hiệu chỉnh.").weak());
-                    }
-                });
+                }
+                ui.separator();
+                ui.label(if calibrated { format!("Đã hiệu chỉnh · {theme_count} giao diện đã học") } else { "Chưa hiệu chỉnh".to_string() });
+                ui.add_space(8.0);
+                ui.label(RichText::new("Màn hình đang quét").strong());
+                self.preview_ui(ui);
             });
         });
     }

@@ -10,3 +10,8 @@ ChessAI uses the following major third-party components:
 
 The original license files shipped with each Python package remain in the packaged runtime metadata where provided.
 
+
+## DejaVu Sans (font dự phòng cho tiếng Việt)
+
+Bitstream Vera / DejaVu Fonts License — https://dejavu-fonts.github.io/License.html
+Tệp: `crates/duckchess-desktop/assets/DejaVuSans*.ttf`.

@@ -30,3 +30,7 @@ Xem **PORTING_STATUS.md** để biết chính xác phần nào đã chuyển, ph
 ## Stockfish
 
 Nếu chưa có Stockfish, app hiện nút **Tải Stockfish** (lưu vào thư mục dữ liệu của app) và nút **Xóa Stockfish** để gỡ bản đã tải. Stockfish tự cài ngoài app không bị xoá.
+
+## Bảng chỉ dẫn nổi
+
+Trong tab *Theo dõi trực tiếp*, tick **📌 Bảng chỉ dẫn nổi** để mở cửa sổ phụ luôn nằm trên cùng, hiện thế cờ đang theo dõi cùng mũi tên gợi ý (★ tốt nhất, !! thiên tài). Kéo/đổi cỡ tuỳ ý; app tự bỏ qua cả cửa sổ chính và bảng nổi khi quét màn hình. Đừng thu nhỏ (minimize) cửa sổ chính: bảng nổi được cập nhật từ vòng lặp của cửa sổ chính.
